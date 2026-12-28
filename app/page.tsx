@@ -1,65 +1,188 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <main className="nocfi-landing">
+      <header className="nocfi-header">
+        <Link href="/" className="nocfi-logo">
+          <Image
+              src="/icons/icon-512.png"
+              alt="NOCFI finance dashboard"
+              width={50}
+              height={50}
+              border-radius={100}
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <span>
+            NOC<span>FI</span>
+          </span>
+        </Link>
+
+        <nav className="nocfi-header-nav">
+          <Link href="/login">Log in</Link>
+          <Link href="/signup" className="nocfi-nav-button">
+            Get started
+          </Link>
+        </nav>
+      </header>
+
+      <section className="nocfi-hero">
+        <div className="nocfi-hero-content">
+          <span className="nocfi-eyebrow">
+            PERSONAL FINANCE, MADE CLEAR
+          </span>
+
+          <h1>
+            Take control of
+            <br />
+            your <span>money.</span>
+          </h1>
+
+          <p className="nocfi-hero-description">
+            Track your income, understand your spending, and build
+            better financial habits with NOCFI.
+          </p>
+
+          <div className="nocfi-hero-actions">
+            <Link href="/signup" className="nocfi-primary-button">
+              Start tracking
+              <span aria-hidden="true"> →</span>
+            </Link>
+
+            <Link href="/login" className="nocfi-secondary-button">
+              I already have an account
+            </Link>
+          </div>
+
+          <p className="nocfi-tagline">Track it. Understand it.</p>
         </div>
-      </main>
-    </div>
+
+        <div className="nocfi-preview">
+          <div className="nocfi-preview-card">
+            <div className="nocfi-preview-top">
+              <div>
+                <span className="nocfi-preview-label">TOTAL BALANCE</span>
+                <h2>₦245,800.00</h2>
+              </div>
+              <span className="nocfi-preview-icon">₦</span>
+            </div>
+
+            <div className="nocfi-preview-divider" />
+
+            <div className="nocfi-preview-stats">
+              <div>
+                <span>Income</span>
+                <strong className="nocfi-income">+ ₦180,000</strong>
+              </div>
+
+              <div>
+                <span>Expenses</span>
+                <strong className="nocfi-expense">- ₦65,000</strong>
+              </div>
+            </div>
+
+            <div className="nocfi-preview-activity">
+              <div className="nocfi-preview-activity-heading">
+                <strong>Recent activity</strong>
+                <span>Preview</span>
+              </div>
+
+              <div className="nocfi-preview-transaction">
+                <div className="nocfi-transaction-icon">🛒</div>
+                <div>
+                  <strong>Groceries</strong>
+                  <span>Today</span>
+                </div>
+                <b>- ₦12,500</b>
+              </div>
+
+              <div className="nocfi-preview-transaction">
+                <div className="nocfi-transaction-icon">💼</div>
+                <div>
+                  <strong>Salary</strong>
+                  <span>Yesterday</span>
+                </div>
+                <b className="nocfi-income">+ ₦150,000</b>
+              </div>
+
+              <div className="nocfi-preview-transaction">
+                <div className="nocfi-transaction-icon">🚕</div>
+                <div>
+                  <strong>Transport</strong>
+                  <span>Yesterday</span>
+                </div>
+                <b>- ₦4,000</b>
+              </div>
+            </div>
+
+            <p className="nocfi-preview-disclaimer">
+              Illustrative dashboard preview
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="nocfi-features">
+        <div className="nocfi-section-heading">
+          <span className="nocfi-eyebrow">YOUR MONEY. YOUR CLARITY.</span>
+          <h2>Everything you need to understand your finances.</h2>
+        </div>
+
+        <div className="nocfi-feature-grid">
+          <article className="nocfi-feature">
+            <span>01</span>
+            <h3>Track transactions</h3>
+            <p>
+              Keep your income and expenses organised in one place.
+            </p>
+          </article>
+
+          <article className="nocfi-feature">
+            <span>02</span>
+            <h3>Understand spending</h3>
+            <p>
+              See where your money goes through clear financial reports.
+            </p>
+          </article>
+
+          <article className="nocfi-feature">
+            <span>03</span>
+            <h3>Stay in control</h3>
+            <p>
+              Manage budgets, accounts, and savings goals with confidence.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section className="nocfi-final-cta">
+        <h2>Make every naira count.</h2>
+        <p>Start building a clearer picture of your money.</p>
+        <Link href="/signup" className="nocfi-primary-button">
+          Get started with NOCFI →
+        </Link>
+      </section>
+
+      <footer className="nocfi-footer">
+        <Link href="/" className="nocfi-logo">
+          NOC<span>FI</span>
+        </Link>
+
+        <p>Track it. Understand it.</p>
+        <span>Powered by Noctarha</span>
+
+        <nav className="nocfi-footer-links" aria-label="Legal and information">
+          <Link href="/pricing">Pricing</Link>
+          <Link href="/terms">Terms of Service</Link>
+          <Link href="/privacy">Privacy Policies</Link>
+
+        </nav>
+
+        <small>
+          © {new Date().getFullYear()} NOCFI. All rights reserved.
+        </small>
+      </footer>
+    </main>
   );
 }

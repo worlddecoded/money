@@ -1,0 +1,57 @@
+/* Mobile polish. Palette: existing colors plus one addition, --nocfi-teal. */
+:root {
+  --nocfi-teal: #1f6f78;
+  --nocfi-muted: #788695;
+  --color-gray-300: #e8edf2;
+  --color-gray-500: #788695;
+  --color-red-50: #fdecec;
+  --color-red-600: #d94b4b;
+  --color-green-600: #16865b;
+}
+
+/* Defaults for unclassed elements. In the base layer so classes still win. */
+@layer base {
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { margin: 0 0 8px; line-height: 1.25; letter-spacing: -0.02em; }
+  h3 { font-size: 16px; }
+  p { margin: 0 0 8px; }
+  a { color: var(--nocfi-teal); text-underline-offset: 3px; }
+  button { background: transparent; border: 0; color: inherit; cursor: pointer; }
+  input, select, textarea { color: var(--nocfi-navy); background: #fff; border: 1px solid var(--nocfi-border); border-radius: 11px; font-size: 16px; }
+  select, input:not([type="checkbox"]) { min-height: 48px; }
+  textarea { resize: vertical; }
+}
+
+input[type="checkbox"], .nocfi-auth-form input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; flex-shrink: 0; accent-color: var(--nocfi-navy); }
+::placeholder { color: #94a3b8; }
+
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--nocfi-teal); outline-offset: 2px; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+:where(button, .nocfi-button, .nocfi-primary-button, .nocfi-secondary-button, .nocfi-add-button, .nocfi-quick-action, .nocfi-more-item, .nocfi-settings-menu-item):active:not(:disabled) { transform: scale(0.98); }
+
+/* Elements that had a class but no rule */
+.nocfi-hero-content { min-width: 0; }
+.nocfi-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+.nocfi-footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.nocfi-page-heading-action { flex-shrink: 0; }
+.nocfi-page-heading p { margin: 4px 0 0; color: var(--nocfi-muted); font-size: 13px; }
+.nocfi-plan { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.nocfi-plan > .nocfi-plan-features { align-self: stretch; }
+.nocfi-subscription-history, .nocfi-transaction-create { min-width: 0; width: 100%; }
+
+/* Page layout, including the standalone /accounts route */
+.nocfi-page { display: flex; flex-direction: column; }
+body > .nocfi-page { max-width: 520px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px 32px; }
+
+/* Plain loading and fallback messages */
+.nocfi-app-content > p, .nocfi-page > p, body > main.p-6, .nocfi-app-content > .p-6 { color: var(--nocfi-muted); text-align: center; padding: 32px 16px; }
+
+/* Unclassed content inside cards (sync panel, empty prompts) */
+.nocfi-card a:not([class]) { display: inline-block; padding: 8px 0; font-weight: 600; }
+section.nocfi-card > a.nocfi-primary-button, section.nocfi-card > a.nocfi-secondary-button, section.nocfi-card > button.nocfi-secondary-button { display: inline-flex; align-items: center; justify-content: center; margin-top: 8px; padding: 11px 16px; text-decoration: none; }
+.nocfi-badge.info { color: var(--nocfi-teal); background: #f1f4f7; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  :active { transform: none !important; }
+}

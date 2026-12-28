@@ -1,0 +1,5 @@
+-- NOCFI financial records are stored in browser/device IndexedDB and the user's Google Sheets.
+-- This migration intentionally does not create financial tables or delete existing data.
+-- Do not use public.transactions, public.accounts, public.categories, public.budgets or public.goals
+-- from application code. Keep Supabase Auth, profiles, Google OAuth metadata and billing tables.
+-- Existing legacy financial tables/rows are preserved pending an explicit backup and deletion approval.

@@ -1,26 +1,2158 @@
-@import "tailwindcss";
+@import "../components/layout/BottomNav.css";
+/* Tailwind theme + utilities only. Preflight is left out so existing styles are not reset. */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* Dashboard */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.nocfi-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.nocfi-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.nocfi-stat-card {
+  background: #fff;
+  border: 1px solid #e7ebf0;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.nocfi-stat-top,
+.nocfi-report-stat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #788695;
+  font-size: 12px;
+}
+
+.nocfi-stat-top svg {
+  color: #ed985f;
+}
+
+.nocfi-stat-card > strong {
+  color: #001f3d;
+  font-size: clamp(17px, 2vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.nocfi-stat-change {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+}
+
+.nocfi-stat-change.up,
+.income,
+.amount-income {
+  color: #16865b;
+}
+
+.nocfi-stat-change.down,
+.expense,
+.amount-expense {
+  color: #d94b4b;
+}
+
+.nocfi-dashboard-section {
+  width: 100%;
+}
+
+.nocfi-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+}
+
+.nocfi-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nocfi-quick-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #edf0f3;
+  border-radius: 11px;
+  text-decoration: none;
+  color: #001f3d;
+}
+
+.nocfi-quick-action:hover {
+  border-color: #ed985f;
+}
+
+.nocfi-quick-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #fff0e6;
+  color: #001f3d;
+  border-radius: 10px;
+}
+
+.nocfi-quick-action strong,
+.nocfi-quick-action small {
+  display: block;
+}
+
+.nocfi-quick-action strong {
+  font-size: 12px;
+}
+
+.nocfi-quick-action small {
+  color: #8995a3;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.nocfi-recent-transactions,
+.nocfi-transaction-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.nocfi-transaction-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.nocfi-transaction-row:last-child {
+  border-bottom: 0;
+}
+
+.nocfi-transaction-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.nocfi-transaction-icon.income {
+  background: #e7f6ef;
+}
+
+.nocfi-transaction-icon.expense {
+  background: #fff0e6;
+}
+
+.nocfi-transaction-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nocfi-transaction-info strong,
+.nocfi-transaction-info span,
+.nocfi-transaction-info small {
+  display: block;
+}
+
+.nocfi-transaction-info strong {
+  color: #001f3d;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nocfi-transaction-info span,
+.nocfi-transaction-info small {
+  color: #8995a3;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.nocfi-transaction-amount {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.nocfi-transaction-amount strong {
+  font-size: 12px;
+}
+
+.nocfi-view-all {
+  display: block;
+  padding: 15px 0 0;
+  text-align: center;
+  color: #001f3d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nocfi-spending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nocfi-spending-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.nocfi-spending-details span {
+  color: #788695;
+}
+
+.nocfi-spending-track,
+.nocfi-progress-track {
+  height: 7px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #edf0f3;
+}
+
+.nocfi-spending-fill {
+  height: 100%;
+  background: #ed985f;
+  border-radius: inherit;
+}
+
+.nocfi-spending-item > small {
+  display: block;
+  text-align: right;
+  color: #8995a3;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* Reports */
+
+.nocfi-reports {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nocfi-report-filters {
+  max-width: 260px;
+}
+
+.nocfi-report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nocfi-report-stat strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.nocfi-report-stat-heading svg {
+  color: #ed985f;
+}
+
+.nocfi-report-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.nocfi-chart-container {
+  width: 100%;
+  height: 290px;
+  min-width: 0;
+}
+
+.nocfi-chart-empty {
+  padding: 80px 10px;
+  text-align: center;
+  color: #8995a3;
+  font-size: 13px;
+}
+
+/* Transactions */
+
+.nocfi-transaction-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nocfi-transaction-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #e7ebf0;
+  border-radius: 13px;
+}
+
+.nocfi-results-count {
+  font-size: 12px;
+  color: #788695;
+}
+
+.nocfi-transaction-list {
+  padding: 0 17px;
+  background: white;
+  border: 1px solid #e7ebf0;
+  border-radius: 13px;
+}
+
+.nocfi-transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nocfi-form-type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 15px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #f1f4f7;
+}
+
+.nocfi-form-type button {
+  border: 0;
+  background: transparent;
+  color: #788695;
+  border-radius: 7px;
+  padding: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.nocfi-form-type button.active.expense {
+  background: white;
+  color: #d94b4b;
+}
+
+.nocfi-form-type button.active.income {
+  background: white;
+  color: #16865b;
+}
+
+.nocfi-transaction-actions {
+  position: relative;
+}
+
+.nocfi-transaction-actions summary {
+  cursor: pointer;
+  list-style: none;
+  color: #788695;
+}
+
+.nocfi-dropdown {
+  position: absolute;
+  right: 0;
+  top: 25px;
+  z-index: 10;
+  min-width: 120px;
+  padding: 5px;
+  border: 1px solid #e7ebf0;
+  background: white;
+  border-radius: 9px;
+  box-shadow: 0 6px 20px #001f3d15;
+}
+
+.nocfi-dropdown button {
+  width: 100%;
+  padding: 9px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 12px;
+  color: #001f3d;
+}
+
+.nocfi-dropdown button:hover {
+  background: #f5f7fa;
+}
+
+.danger-text {
+  color: #d94b4b !important;
+}
+
+/* Subscription */
+
+.nocfi-subscription-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nocfi-subscription-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.nocfi-subscription-side {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.nocfi-plan-price {
+  margin: 15px 0;
+  color: #001f3d;
+}
+
+.nocfi-plan-price strong {
+  font-size: 36px;
+  letter-spacing: -1px;
+}
+
+.nocfi-plan-price span {
+  color: #8995a3;
+  font-size: 13px;
+}
+
+.nocfi-plan-description {
+  color: #788695;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nocfi-plan-features {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 23px 0;
+}
+
+.nocfi-plan-features > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #33485b;
+  font-size: 12px;
+}
+
+.nocfi-plan-features svg {
+  color: #16865b;
+  flex-shrink: 0;
+}
+
+.nocfi-plan-note {
+  padding: 12px;
+  background: #fff5ed;
+  border-radius: 9px;
+  color: #945b34;
+  font-size: 11px;
+}
+
+.nocfi-subscription-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nocfi-subscription-status-row,
+.nocfi-subscription-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.nocfi-subscription-status-row > span,
+.nocfi-subscription-detail > span {
+  color: #788695;
+}
+
+.nocfi-subscription-detail strong {
+  text-align: right;
+  color: #001f3d;
+  overflow-wrap: anywhere;
+}
+
+.nocfi-payment-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.nocfi-payment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.nocfi-payment-row:last-child {
+  border-bottom: 0;
+}
+
+.nocfi-payment-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nocfi-payment-row strong {
+  color: #001f3d;
+  font-size: 13px;
+}
+
+.nocfi-payment-row small {
+  color: #8995a3;
+  font-size: 10px;
+}
+
+.nocfi-subscribe-action {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Shared UI */
+
+.nocfi-card {
+  background: white;
+  border: 1px solid #e7ebf0;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.nocfi-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.nocfi-card-header h2 {
+  color: #001f3d;
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.nocfi-card-header p {
+  color: #8995a3;
+  font-size: 11px;
+  margin: 0;
+}
+
+.nocfi-badge {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nocfi-badge.success {
+  color: #16865b;
+  background: #e7f6ef;
+}
+
+.nocfi-badge.warning {
+  color: #946200;
+  background: #fff4df;
+}
+
+.nocfi-badge.danger {
+  color: #d94b4b;
+  background: #fdecec;
+}
+
+.nocfi-badge.neutral {
+  color: #536273;
+  background: #eef1f5;
+}
+
+.nocfi-badge.info {
+  color: #27658f;
+  background: #eaf4fb;
+}
+
+.nocfi-empty-state {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.nocfi-empty-icon {
+  display: flex;
+  justify-content: center;
+  color: #ed985f;
+}
+
+.nocfi-empty-state h3 {
+  color: #001f3d;
+  font-size: 14px;
+}
+
+.nocfi-empty-state p {
+  color: #8995a3;
+  font-size: 12px;
+}
+
+.nocfi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.nocfi-field label {
+  color: #001f3d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nocfi-input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8ef;
+  border-radius: 8px;
+  background: white;
+  color: #172b3a;
+  outline: none;
+}
+
+.nocfi-input:focus {
+  border-color: #ed985f;
+  box-shadow: 0 0 0 3px #ed985f20;
+}
+
+.nocfi-error {
+  color: #d94b4b;
+  font-size: 11px;
+}
+
+.nocfi-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.nocfi-button.primary {
+  background: #001f3d;
+  color: white;
+}
+
+.nocfi-button.secondary {
+  background: #fff0e6;
+  color: #945b34;
+}
+
+.nocfi-button.outline {
+  background: white;
+  border: 1px solid #e2e8ef;
+  color: #001f3d;
+}
+
+.nocfi-button.danger {
+  background: #fdecec;
+  color: #d94b4b;
+}
+
+.nocfi-button.ghost {
+  background: transparent;
+  color: #001f3d;
+}
+
+.nocfi-button.sm {
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+.nocfi-button.md {
+  padding: 11px 17px;
+  font-size: 13px;
+}
+
+.nocfi-button.lg {
+  padding: 14px 20px;
+  font-size: 14px;
+}
+
+.nocfi-progress-wrapper {
+  width: 100%;
+}
+
+.nocfi-progress-label {
+  display: block;
+  text-align: right;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.nocfi-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.nocfi-progress-fill.navy {
+  background: #001f3d;
+}
+
+.nocfi-progress-fill.orange {
+  background: #ed985f;
+}
+
+.nocfi-progress-fill.green {
+  background: #16865b;
+}
+
+.nocfi-progress-fill.red {
+  background: #d94b4b;
+}
+
+.nocfi-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #001f3d80;
+}
+
+.nocfi-modal {
+  width: min(480px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 15px 50px #001f3d25;
+}
+
+.nocfi-modal-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 20px;
+  background: white;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.nocfi-modal-header h2 {
+  margin: 0;
+  color: #001f3d;
+  font-size: 16px;
+}
+
+.nocfi-modal-content {
+  padding: 20px;
+}
+
+.nocfi-icon-button {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f4f7;
+  color: #001f3d;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .nocfi-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nocfi-dashboard-grid,
+  .nocfi-report-charts,
+  .nocfi-subscription-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nocfi-transaction-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-width: 520px) {
+  .nocfi-report-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .nocfi-quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .nocfi-transaction-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .nocfi-stat-card {
+    padding: 14px;
+  }
+
+  .nocfi-stat-card > strong {
+    font-size: 17px;
+  }
+
+  .nocfi-transaction-row {
+    gap: 8px;
+  }
+
+  .nocfi-transaction-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nocfi-transaction-amount strong {
+    font-size: 10px;
+  }
+
+  .nocfi-card {
+    padding: 15px;
+  }
+}
+
+/* NOCFI application layout */
+
+.nocfi-app-shell {
+  min-height: 100dvh;
+  background: #f6f8fa;
+}
+
+.nocfi-app-content {
+  width: min(100%, 1200px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 30px 25px 110px;
+}
+
+.nocfi-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nocfi-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  background: #001f3d;
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nocfi-back-link {
+  color: #001f3d;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nocfi-form-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 22px;
+  border: 1px solid #e7ebf0;
+  border-radius: 14px;
+  background: white;
+}
+
+.nocfi-empty-message {
+  padding: 20px;
+  border-radius: 10px;
+  background: white;
+  color: #788695;
+  font-size: 13px;
+}
+
+/* Fixed mobile navigation */
+
+.nocfi-bottom-nav {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+  border-top: 1px solid #e7ebf0;
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(16px);
+}
+
+.nocfi-bottom-nav-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 2px;
+  color: #8995a3;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  transition: color 150ms ease;
+}
+
+.nocfi-bottom-nav-item.active {
+  color: #001f3d;
+}
+
+.nocfi-bottom-nav-item.active svg {
+  color: #ed985f;
+}
+
+@media (min-width: 900px) {
+  .nocfi-app-content {
+    padding: 40px 35px 110px;
+  }
+
+  .nocfi-bottom-nav {
+    right: auto;
+    left: 50%;
+    width: min(100%, 650px);
+    transform: translateX(-50%);
+    border: 1px solid #e7ebf0;
+    border-bottom: 0;
+    border-radius: 15px 15px 0 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .nocfi-app-content {
+    padding: 20px 14px 105px;
+  }
+
+  .nocfi-form-card {
+    padding: 16px;
+  }
+
+  .nocfi-add-button {
+    padding: 10px;
+    font-size: 11px;
+  }
+}
+
+
+
+.nocfi-landing {
+  min-height: 100vh;
+  background: #fff;
+  color: #001f3d;
+}
+
+.nocfi-header {
+  height: 82px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nocfi-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #001f3d;
+  font-size: 25px;
+  font-weight: 850;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.nocfi-logo > span:last-child > span,
+.nocfi-logo > span {
+  color: #ed985f;
+}
+
+.nocfi-logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #001f3d;
+  display: grid;
+  place-items: center;
+  color: #ed985f !important;
+}
+
+.nocfi-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nocfi-header-nav a {
+  text-decoration: none;
+  color: #001f3d;
+  font-weight: 600;
+}
+
+.nocfi-header-nav .nocfi-nav-button {
+  background: #001f3d;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 9px;
+}
+
+.nocfi-hero {
+  max-width: 1200px;
+  margin: auto;
+  padding: 100px 28px 110px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.nocfi-eyebrow {
+  color: #ed985f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nocfi-hero h1 {
+  margin: 22px 0;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -4px;
+}
+
+.nocfi-hero h1 span {
+  color: #ed985f;
+}
+
+.nocfi-hero-description {
+  max-width: 480px;
+  color: #637386;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.nocfi-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.nocfi-primary-button {
+  display: inline-block;
+  padding: 15px 24px;
+  border-radius: 9px;
+  background: #001f3d;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.nocfi-primary-button:hover,
+.nocfi-nav-button:hover {
+  background: #ed985f;
+  color: #001f3d;
+}
+
+.nocfi-secondary-button {
+  color: #001f3d;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nocfi-tagline {
+  margin-top: 35px;
+  color: #8a96a3;
+  font-size: 13px;
+}
+
+.nocfi-preview {
+  padding: 25px;
+  border-radius: 24px;
+  background: #f2f5f8;
+}
+
+.nocfi-preview-card {
+  padding: 28px;
+  border: 1px solid #e6ebf0;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 20px 60px #001f3d12;
+}
+
+.nocfi-preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nocfi-preview-label,
+.nocfi-preview-transaction span {
+  display: block;
+  color: #8793a1;
+  font-size: 11px;
+}
+
+.nocfi-preview-top h2 {
+  margin: 10px 0 0;
+  font-size: 30px;
+}
+
+.nocfi-preview-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #fff0e6;
+  color: #ed985f;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.nocfi-preview-divider {
+  height: 1px;
+  margin: 25px 0;
+  background: #edf0f3;
+}
+
+.nocfi-preview-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.nocfi-preview-stats span {
+  color: #8793a1;
+  font-size: 12px;
+}
+
+.nocfi-preview-stats strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 17px;
+}
+
+.nocfi-income {
+  color: #16875d !important;
+}
+
+.nocfi-expense {
+  color: #d85b55 !important;
+}
+
+.nocfi-preview-activity {
+  margin-top: 32px;
+}
+
+.nocfi-preview-activity-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.nocfi-preview-activity-heading span {
+  color: #ed985f;
+  font-size: 12px;
+}
+
+.nocfi-preview-transaction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #edf0f3;
+}
+
+.nocfi-transaction-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f2f5f8;
+}
+
+.nocfi-preview-transaction > div:nth-child(2) {
+  flex: 1;
+}
+
+.nocfi-preview-transaction strong {
+  font-size: 13px;
+}
+
+.nocfi-preview-transaction b {
+  font-size: 12px;
+}
+
+.nocfi-preview-disclaimer {
+  margin: 15px 0 0;
+  color: #9aa4af;
+  text-align: center;
+  font-size: 10px;
+}
+
+.nocfi-features {
+  padding: 90px 28px;
+  background: #f7f9fb;
+}
+
+.nocfi-section-heading {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+}
+
+.nocfi-section-heading h2 {
+  margin-top: 16px;
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -1.5px;
+}
+
+.nocfi-feature-grid {
+  max-width: 1100px;
+  margin: 55px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.nocfi-feature {
+  padding: 30px;
+  border: 1px solid #e7ebef;
+  border-radius: 15px;
+  background: white;
+}
+
+.nocfi-feature > span {
+  color: #ed985f;
+  font-weight: 800;
+}
+
+.nocfi-feature h3 {
+  margin-top: 25px;
+}
+
+.nocfi-feature p,
+.nocfi-final-cta p {
+  color: #718093;
+  line-height: 1.7;
+}
+
+.nocfi-final-cta {
+  padding: 90px 25px;
+  text-align: center;
+}
+
+.nocfi-final-cta h2 {
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -2px;
+}
+
+.nocfi-final-cta .nocfi-primary-button {
+  margin-top: 20px;
+}
+
+.nocfi-footer {
+  padding: 30px 25px;
+  border-top: 1px solid #edf0f3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.nocfi-footer p,
+.nocfi-footer small,
+.nocfi-footer > span {
+  color: #8793a1;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .nocfi-hero {
+    grid-template-columns: 1fr;
+    padding-top: 65px;
+    gap: 45px;
+  }
+
+  .nocfi-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .nocfi-header {
+    padding: 0 18px;
+  }
+
+  .nocfi-header-nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .nocfi-hero {
+    padding: 55px 20px 75px;
+  }
+
+  .nocfi-hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .nocfi-preview {
+    padding: 12px;
+  }
+
+  .nocfi-preview-card {
+    padding: 20px;
+  }
+
+  .nocfi-footer {
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+  }
+}
+
+
+.nocfi-auth-page {
+  min-height: 100vh;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7fa;
+  color: #001f3d;
+}
+
+.nocfi-auth-logo {
+  margin-bottom: 30px;
+  font-size: 30px;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+  color: #001f3d;
+}
+
+.nocfi-auth-logo span:last-child {
+  color: #ed985f;
+}
+
+.nocfi-auth-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.nocfi-auth-card {
+  padding: 38px;
+  border: 1px solid #e7ebef;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 15px 45px #001f3d0b;
+}
+
+.nocfi-auth-eyebrow {
+  color: #ed985f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nocfi-auth-heading h1 {
+  margin: 12px 0 8px;
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+.nocfi-auth-heading p {
+  margin-bottom: 28px;
+  color: #7b8795;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.nocfi-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.nocfi-auth-form .nocfi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nocfi-auth-form label {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.nocfi-auth-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #dce2e8;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: #001f3d;
+  font: inherit;
+}
+
+.nocfi-auth-form input:focus {
+  border-color: #ed985f;
+  box-shadow: 0 0 0 3px #ed985f20;
+}
+
+.nocfi-auth-submit {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 9px;
+  background: #001f3d;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nocfi-auth-submit:hover {
+  background: #ed985f;
+  color: #001f3d;
+}
+
+.nocfi-auth-switch {
+  margin: 25px 0 0;
+  text-align: center;
+  color: #7b8795;
+  font-size: 13px;
+}
+
+.nocfi-auth-switch a {
+  color: #001f3d;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.nocfi-auth-error,
+.nocfi-auth-success {
+  margin-bottom: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.nocfi-auth-error {
+  background: #fff0ef;
+  color: #b42318;
+}
+
+.nocfi-auth-success {
+  background: #eaf8f0;
+  color: #16875d;
+}
+
+.nocfi-auth-footer {
+  margin-top: 30px;
+  color: #929daa;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .nocfi-auth-card {
+    padding: 26px 20px;
+  }
+}
+
+.nocfi-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 0 24px;
+}
+
+.nocfi-amount {
+  font-size: 1.55rem;
+  font-weight: 750;
+  margin: 12px 0;
+  color: #001f3d;
+}
+
+.nocfi-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nocfi-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nocfi-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.nocfi-badge {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #eef3f7;
+  color: #001f3d;
+  font-size: 0.78rem;
+  text-transform: capitalize;
+}
+
+.nocfi-list,
+.nocfi-settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nocfi-category-icon {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.nocfi-muted {
+  display: block;
+  color: #718096;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.nocfi-settings-list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nocfi-progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: #edf1f5;
+  border-radius: 20px;
+  margin: 16px 0 10px;
+}
+
+.nocfi-progress-fill {
+  height: 100%;
+  background: #ed985f;
+  border-radius: inherit;
+}
+
+.nocfi-transaction-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  margin-bottom: 24px;
+  background: #e9eef3;
+  border-radius: 14px;
+}
+
+.nocfi-transaction-toggle button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #788695;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nocfi-transaction-toggle button.active.expense {
+  background: #fff0e9;
+  color: #c66a3c;
+  box-shadow: 0 2px 8px rgba(0, 31, 61, 0.06);
+}
+
+.nocfi-transaction-toggle button.active.income {
+  background: #e8f5ed;
+  color: #28764b;
+  box-shadow: 0 2px 8px rgba(0, 31, 61, 0.06);
+}
+
+.nocfi-transaction-toggle button:focus-visible {
+  outline: 2px solid #ed985f;
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   NOCFI MOBILE-APP LAYOUT OVERRIDES
+   Existing component class names are preserved.
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --nocfi-navy: #001f3d;
+  --nocfi-orange: #ed985f;
+  --nocfi-page: #f4f6f8;
+  --nocfi-border: #e8edf2;
+  --nocfi-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; background: var(--nocfi-page); }
+body { color: var(--nocfi-navy); overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+button, input, select, textarea { font: inherit; touch-action: manipulation; }
+
+.nocfi-app-shell {
+  position: relative; isolation: isolate; width: 100%; max-width: 520px;
+  min-height: 100svh; margin: 0 auto; overflow-x: clip;
+  background: var(--nocfi-page); box-shadow: 0 0 0 1px rgb(0 31 61 / 3%);
+}
+.nocfi-app-content, .nocfi-main-content {
+  width: 100%; min-height: 100svh; margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 16px calc(100px + var(--nocfi-safe-bottom));
+}
+.nocfi-page { width: 100%; min-width: 0; gap: 18px; padding: 2px 0 18px; }
+.nocfi-page > *, .nocfi-dashboard > *, .nocfi-reports > *, .nocfi-subscription-page > * { min-width: 0; }
+
+.nocfi-page-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin: 2px 0 4px;
+}
+.nocfi-page-heading h1, .nocfi-page-heading h2 {
+  margin: 0; color: var(--nocfi-navy); font-size: 22px; line-height: 1.2; letter-spacing: -.55px;
+}
+.nocfi-add-button, .nocfi-button, .nocfi-primary-button, .nocfi-auth-submit {
+  min-height: 46px; border-radius: 12px;
+}
+.nocfi-add-button { padding: 11px 14px; font-size: 12px; }
+
+.nocfi-dashboard { gap: 20px; }
+.nocfi-dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nocfi-stat-card {
+  min-width: 0; gap: 10px; padding: 15px 13px; border-radius: 16px;
+  box-shadow: 0 2px 10px rgb(0 31 61 / 3%);
+}
+.nocfi-stat-top, .nocfi-report-stat-heading { gap: 7px; font-size: 11px; }
+.nocfi-stat-card > strong { font-size: clamp(16px, 5vw, 21px); line-height: 1.25; }
+.nocfi-dashboard-grid, .nocfi-report-charts, .nocfi-subscription-grid {
+  grid-template-columns: minmax(0, 1fr); gap: 14px;
+}
+.nocfi-quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.nocfi-quick-action {
+  min-height: 72px; gap: 9px; padding: 11px 9px; border-radius: 13px; background: #fff;
+}
+.nocfi-quick-icon { width: 35px; height: 35px; border-radius: 11px; }
+.nocfi-quick-action strong { font-size: 11px; line-height: 1.3; }
+.nocfi-quick-action small { font-size: 10px; line-height: 1.3; }
+.nocfi-card {
+  padding: 17px 15px; border-radius: 17px; box-shadow: 0 2px 12px rgb(0 31 61 / 3%);
+}
+.nocfi-card-header { margin-bottom: 14px; }
+.nocfi-card-header h2 { font-size: 15px; }
+.nocfi-transaction-row { gap: 10px; padding: 13px 0; }
+.nocfi-transaction-icon { width: 38px; height: 38px; border-radius: 12px; }
+.nocfi-transaction-info strong { font-size: 12px; }
+.nocfi-transaction-info span, .nocfi-transaction-info small { font-size: 10px; }
+.nocfi-transaction-amount strong { font-size: 11px; }
+
+.nocfi-report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nocfi-report-stat {
+  min-width: 0; padding: 14px; border: 1px solid var(--nocfi-border);
+  border-radius: 14px; background: #fff;
+}
+.nocfi-report-stat strong { margin-top: 10px; font-size: 17px; overflow-wrap: anywhere; }
+.nocfi-chart-container { height: 250px; }
+.nocfi-transaction-manager { gap: 12px; }
+.nocfi-transaction-filters {
+  grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 13px; border-radius: 15px;
+}
+.nocfi-transaction-list { padding: 0 13px; border-radius: 15px; }
+.nocfi-results-count { font-size: 11px; }
+
+.nocfi-form-card { width: 100%; max-width: none; padding: 17px 15px; border-radius: 17px; }
+.nocfi-transaction-form { gap: 12px; }
+.nocfi-field { gap: 8px; margin-bottom: 13px; }
+.nocfi-field label { font-size: 12px; }
+.nocfi-input, .nocfi-auth-form input {
+  min-height: 48px; padding: 12px 13px; border-radius: 11px; font-size: 16px;
+}
+.nocfi-transaction-toggle { gap: 6px; padding: 5px; margin-bottom: 18px; border-radius: 13px; }
+.nocfi-transaction-toggle button { min-height: 48px; border-radius: 10px; font-size: 14px; }
+.nocfi-button.sm { min-height: 40px; padding: 9px 12px; }
+.nocfi-button.md { min-height: 46px; padding: 12px 16px; }
+.nocfi-button.lg { min-height: 50px; padding: 14px 18px; }
+
+.nocfi-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nocfi-list, .nocfi-settings-list { gap: 10px; }
+.nocfi-list > *, .nocfi-settings-list > * { min-width: 0; }
+.nocfi-row, .nocfi-row-between { min-width: 0; gap: 10px; }
+
+.nocfi-subscription-page { gap: 14px; }
+.nocfi-plan-price strong { font-size: 34px; }
+.nocfi-plan-features { gap: 14px; margin: 20px 0; }
+.nocfi-subscription-status-row, .nocfi-subscription-detail { align-items: flex-start; font-size: 12px; }
+.nocfi-payment-row { gap: 10px; padding: 13px 0; }
+
+.nocfi-modal-backdrop { align-items: end; padding: 0; }
+.nocfi-modal {
+  width: 100%; max-width: 520px; max-height: min(88svh, 760px); margin: 0 auto;
+  border-radius: 20px 20px 0 0; padding-bottom: var(--nocfi-safe-bottom);
+}
+.nocfi-modal-header { padding: 16px; }
+.nocfi-modal-content { padding: 16px; }
+.nocfi-icon-button { width: 42px; height: 42px; }
+
+.nocfi-bottom-nav {
+  position: fixed; z-index: 50; right: 0; bottom: 0; left: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%; max-width: 520px; min-height: 66px; margin: 0 auto;
+  padding: 8px 7px calc(8px + var(--nocfi-safe-bottom));
+  border: 0; border-top: 1px solid var(--nocfi-border); border-radius: 0;
+  background: rgb(255 255 255 / 97%); box-shadow: 0 -5px 20px rgb(0 31 61 / 5%);
+  backdrop-filter: blur(18px);
+}
+.nocfi-bottom-nav-item {
+  display: flex; min-width: 0; min-height: 48px; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; padding: 5px 2px;
+  color: #8995a3; text-decoration: none; font-size: 10px; font-weight: 600;
+}
+.nocfi-bottom-nav-item svg { width: 21px; height: 21px; }
+.nocfi-bottom-nav-item.active { color: var(--nocfi-navy); }
+
+.nocfi-auth-page {
+  min-height: 100svh; padding: max(24px, env(safe-area-inset-top)) 18px max(24px, var(--nocfi-safe-bottom));
+}
+.nocfi-auth-card {
+  padding: 26px 20px; border-radius: 18px; box-shadow: 0 8px 30px rgb(0 31 61 / 5%);
+}
+.nocfi-auth-form { gap: 16px; }
+
+.nocfi-app-shell img, .nocfi-app-shell svg, .nocfi-app-shell canvas { max-width: 100%; }
+.nocfi-app-shell table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nocfi-empty-state { padding: 30px 14px; }
+
+/* Desktop presents the same phone-sized app, not a desktop dashboard. */
+@media (min-width: 700px) {
+  body { background: #e9edf1; }
+  .nocfi-app-shell {
+    min-height: 100svh; border-right: 1px solid rgb(0 31 61 / 5%);
+    border-left: 1px solid rgb(0 31 61 / 5%);
+  }
+  .nocfi-app-content, .nocfi-main-content {
+    padding: 26px 20px calc(104px + var(--nocfi-safe-bottom));
+  }
+  .nocfi-bottom-nav { border-right: 1px solid var(--nocfi-border); border-left: 1px solid var(--nocfi-border); }
+}
+@media (max-width: 360px) {
+  .nocfi-app-content, .nocfi-main-content { padding-right: 12px; padding-left: 12px; }
+  .nocfi-card { padding: 14px 12px; }
+  .nocfi-quick-actions { gap: 7px; }
+  .nocfi-quick-action { padding: 9px 7px; }
+  .nocfi-stat-card { padding: 13px 10px; }
+  .nocfi-transaction-amount strong { font-size: 10px; }
+}
+
+
+/* ====================================================== */
+/* NOCFI Settings */
+.nocfi-settings-page {
+  gap: 15px;
+}
+
+.nocfi-settings-page .nocfi-card {
+  padding: 17px 15px;
+}
+
+.nocfi-settings-integration {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.nocfi-settings-integration-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.nocfi-settings-integration-icon.google-icon {
+  background: #f1f5f9;
+  color: #4285f4;
+}
+
+.nocfi-settings-integration-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nocfi-settings-integration-info strong {
+  color: #001f3d;
+  font-size: 13px;
+}
+
+.nocfi-settings-integration-info span,
+.nocfi-settings-integration-info small {
+  color: #788695;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.nocfi-settings-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.nocfi-settings-actions a {
+  text-decoration: none;
+  text-align: center;
+}
+
+.nocfi-settings-note {
+  margin: 14px 0 0;
+  padding: 11px;
+  border-radius: 10px;
+  background: #f3f6f8;
+  color: #788695;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.nocfi-settings-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nocfi-settings-feature strong {
+  color: #001f3d;
+  font-size: 13px;
+}
+
+.nocfi-settings-feature p {
+  margin: 5px 0;
+  color: #788695;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.nocfi-settings-link {
+  color: #945b34;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.nocfi-settings-account-examples {
+  margin: 14px 0;
+}
+
+.nocfi-settings-account-examples > span {
+  display: block;
+  margin-bottom: 8px;
+  color: #8995a3;
+  font-size: 10px;
+}
+
+.nocfi-settings-account-examples > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.nocfi-settings-account-examples > div span {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #f1f4f7;
+  color: #536273;
+  font-size: 10px;
+}
+
+.nocfi-settings-full-button {
+  width: 100%;
+  text-decoration: none;
+}
+
+.nocfi-settings-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.nocfi-settings-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 65px;
+  padding: 11px 0;
+  border-bottom: 1px solid #edf0f3;
+  color: #001f3d;
+  text-decoration: none;
+}
+
+.nocfi-settings-menu-item:last-child {
+  border-bottom: 0;
+}
+
+.nocfi-settings-menu-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 11px;
+  background: #fff0e6;
+  color: #945b34;
+  font-size: 19px;
+}
+
+.nocfi-settings-menu-item > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nocfi-settings-menu-item strong {
+  font-size: 12px;
+}
+
+.nocfi-settings-menu-item small {
+  color: #8995a3;
+  font-size: 10px;
+}
+
+.nocfi-settings-chevron {
+  color: #8995a3;
+  font-size: 23px;
+}
+
+.nocfi-settings-security {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.nocfi-settings-security strong {
+  color: #001f3d;
+  font-size: 12px;
+}
+
+.nocfi-settings-security p {
+  margin: 5px 0 10px;
+  color: #788695;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.nocfi-settings-footer {
+  padding: 5px 0 15px;
+  color: #8995a3;
+  text-align: center;
+  font-size: 10px;
+}
+
+@media (max-width: 360px) {
+  .nocfi-settings-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .nocfi-settings-integration {
+    flex-wrap: wrap;
+  }
+}
+
+.nocfi-settings-security button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f0d6d0;
+  border-radius: 12px;
+  background: #fff7f5;
+  color: #b84235;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nocfi-settings-security button:hover {
+  background: #ffebe7;
+  border-color: #e8b8ae;
+}
+
+.nocfi-settings-security button:active {
+  transform: scale(0.98);
+}
+
+.nocfi-settings-security button:focus-visible {
+  outline: 3px solid rgba(237, 152, 95, 0.3);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .nocfi-settings-security button {
+    min-height: 48px;
+    font-size: 14px;
+  }
+}
+.nocfi-terms-agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #536174;
+}
+
+.nocfi-terms-agreement input {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: #ed985f;
+  cursor: pointer;
+}
+
+.nocfi-terms-agreement label {
+  cursor: pointer;
+}
+
+.nocfi-terms-agreement a {
+  color: #ed985f;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nocfi-terms-agreement a:hover {
+  text-decoration: underline;
+}
+
+.nocfi-terms-agreement span {
+  display: block;
+  margin-top: 3px;
+}
+
+.nocfi-settings-name-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.nocfi-settings-name-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #536174;
+}
+
+.nocfi-settings-name-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #001f3d;
+  font: inherit;
+}
+
+.nocfi-settings-name-form input:focus {
+  outline: 2px solid rgba(237, 152, 95, 0.3);
+  border-color: #ed985f;
+}
+
+.nocfi-settings-name-form small {
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.nocfi-settings-message {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.nocfi-settings-message.success {
+  background: #edf8f1;
+  color: #267346;
+}
+
+.nocfi-settings-message.error {
+  background: #fff1ef;
+  color: #b84235;
 }

@@ -1,0 +1,6 @@
+"use client";
+import {useCallback,useEffect,useState} from "react";
+import {listLocal,saveLocal,removeLocal,seedDefaultCategories} from "@/lib/offline/finance-data";
+import type {FinanceAccount,FinanceCategory,FinanceBudget,FinanceGoal} from "@/types/finance";
+type Kind="account"|"category"|"budget"|"goal";
+export function useOfflineFinanceData<T extends FinanceAccount|FinanceCategory|FinanceBudget|FinanceGoal>(kind:Kind,userId:string){const [items,setItems]=useState<T[]>([]);const [loading,setLoading]=useState(true);const refresh=useCallback(async()=>{if(!userId){setItems([]);setLoading(false);return;}if(kind==="category")await seedDefaultCategories(userId);setItems(await listLocal<T>(kind,userId));setLoading(false);},[kind,userId]);useEffect(()=>{void refresh();const onChange=()=>void refresh();window.addEventListener("focus",onChange);window.addEventListener("online",onChange);return()=>{window.removeEventListener("focus",onChange);window.removeEventListener("online",onChange);};},[refresh]);const create=useCallback(async(input:Record<string,unknown>)=>{const item=await saveLocal<T>(kind,userId,input);await refresh();return item;},[kind,userId,refresh]);const remove=useCallback(async(id:string)=>{await removeLocal(kind,userId,id);await refresh();},[kind,userId,refresh]);return{items,loading,refresh,create,remove};}
