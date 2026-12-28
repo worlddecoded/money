@@ -5,10 +5,10 @@ const statusConfig: Record<
   Status,
   { label: string; variant: "success" | "warning" | "danger" | "neutral" }
 > = {
+  inactive: { label: "Inactive", variant: "neutral" },
   active: { label: "Active", variant: "success" },
-  pending: { label: "Payment pending", variant: "warning" },
+  past_due: { label: "Payment overdue", variant: "warning" },
   expired: { label: "Expired", variant: "danger" },
-  grace_period: { label: "Grace period", variant: "warning" },
   cancelled: { label: "Cancelled", variant: "neutral" },
 };
 
