@@ -50,12 +50,14 @@ export default function SyncPage() {
           </div>
           <span className="nocfi-sync-provider-mark">
             <Image
-                        src="/icons/gs.png"
-                        alt="NOCFI finance dashboard"
-                        width={70}
-                        height={50}
-                        priority
-                      /></span>
+            src="/icons/gs.png"
+            alt="Google Sheets"
+            width={60}
+            height={50}
+            priority
+            style={{ width: "60px", height: "auto" }}
+          />
+                      </span>
         </div>
 
         <GoogleSyncPanel />

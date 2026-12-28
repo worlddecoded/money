@@ -13,6 +13,7 @@ export default function HomePage() {
               height={50}
               border-radius={100}
               priority
+              style={{ width: "60px", height: "auto", borderRadius:"10px"}}
             />
           <span>
             NOC<span>FI</span>

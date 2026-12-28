@@ -159,6 +159,7 @@ export default async function SettingsPage({
               width={60}
               height={50}
               priority
+              style={{ width: "60px", height: "auto" }}
             />
           </div>
 

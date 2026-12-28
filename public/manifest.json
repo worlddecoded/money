@@ -1,25 +1,40 @@
 {
-  "name": "NOCFI",
+  "id": "/",
+  "name": "NOCFI \u2013 Track it. Understand it.",
   "short_name": "NOCFI",
-  "description": "Track it. Understand it.",
-  "start_url": "/app",
+  "description": "Track income, understand spending, manage budgets and savings goals.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#f4f6f8",
   "theme_color": "#001f3d",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
