@@ -13,7 +13,7 @@ import EmptyState from "../ui/EmptyState";
 import type { CategoryReport } from "./types";
 
 const COLORS = [
-  "#001F3D",
+  "var(--chart-1)",
   "#ED985F",
   "#3978A8",
   "#70A68B",

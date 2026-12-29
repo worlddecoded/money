@@ -1,6 +1,4 @@
 import { randomUUID } from "crypto";
-import { NextRequest } from "next/server";
-
 import { getAuthenticatedUser } from "@/lib/auth";
 import { errorResponse, successResponse } from "@/lib/api-response";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -11,7 +9,7 @@ import type {
 
 export const dynamic = "force-dynamic";
 
-export async function POST(request: NextRequest) {
+export async function POST() {
   try {
     const user = await getAuthenticatedUser();
 

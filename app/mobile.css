@@ -1,12 +1,5 @@
 /* Mobile polish. Palette: existing colors plus one addition, --nocfi-teal. */
 :root {
-  --nocfi-teal: #1f6f78;
-  --nocfi-muted: #788695;
-  --color-gray-300: #e8edf2;
-  --color-gray-500: #788695;
-  --color-red-50: #fdecec;
-  --color-red-600: #d94b4b;
-  --color-green-600: #16865b;
 }
 
 /* Defaults for unclassed elements. In the base layer so classes still win. */
@@ -17,13 +10,13 @@
   p { margin: 0 0 8px; }
   a { color: var(--nocfi-teal); text-underline-offset: 3px; }
   button { background: transparent; border: 0; color: inherit; cursor: pointer; }
-  input, select, textarea { color: var(--nocfi-navy); background: #fff; border: 1px solid var(--nocfi-border); border-radius: 11px; font-size: 16px; }
+  input, select, textarea { color: var(--text-strong); background: var(--surface); border: 1px solid var(--nocfi-border); border-radius: 11px; font-size: 16px; }
   select, input:not([type="checkbox"]) { min-height: 48px; }
   textarea { resize: vertical; }
 }
 
-input[type="checkbox"], .nocfi-auth-form input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; flex-shrink: 0; accent-color: var(--nocfi-navy); }
-::placeholder { color: #94a3b8; }
+input[type="checkbox"], .nocfi-auth-form input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; flex-shrink: 0; accent-color: var(--primary-bg); }
+::placeholder { color: var(--text-muted); }
 
 :where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--nocfi-teal); outline-offset: 2px; }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -49,7 +42,7 @@ body > .nocfi-page { max-width: 520px; margin: 0 auto; padding: max(18px, env(sa
 /* Unclassed content inside cards (sync panel, empty prompts) */
 .nocfi-card a:not([class]) { display: inline-block; padding: 8px 0; font-weight: 600; }
 section.nocfi-card > a.nocfi-primary-button, section.nocfi-card > a.nocfi-secondary-button, section.nocfi-card > button.nocfi-secondary-button { display: inline-flex; align-items: center; justify-content: center; margin-top: 8px; padding: 11px 16px; text-decoration: none; }
-.nocfi-badge.info { color: var(--nocfi-teal); background: #f1f4f7; }
+.nocfi-badge.info { color: var(--nocfi-teal); background: var(--surface-2); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

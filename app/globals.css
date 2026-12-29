@@ -18,8 +18,8 @@
 }
 
 .nocfi-stat-card {
-  background: #fff;
-  border: 1px solid #e7ebf0;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 18px;
   display: flex;
@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #788695;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -41,7 +41,7 @@
 }
 
 .nocfi-stat-card > strong {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: clamp(17px, 2vw, 23px);
   overflow-wrap: anywhere;
 }
@@ -56,13 +56,13 @@
 .nocfi-stat-change.up,
 .income,
 .amount-income {
-  color: #16865b;
+  color: var(--positive);
 }
 
 .nocfi-stat-change.down,
 .expense,
 .amount-expense {
-  color: #d94b4b;
+  color: var(--negative);
 }
 
 .nocfi-dashboard-section {
@@ -86,10 +86,10 @@
   align-items: center;
   gap: 12px;
   padding: 13px;
-  border: 1px solid #edf0f3;
+  border: 1px solid var(--line);
   border-radius: 11px;
   text-decoration: none;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-quick-action:hover {
@@ -102,8 +102,8 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  background: #fff0e6;
-  color: #001f3d;
+  background: var(--accent-soft);
+  color: var(--text-strong);
   border-radius: 10px;
 }
 
@@ -117,7 +117,7 @@
 }
 
 .nocfi-quick-action small {
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 10px;
   margin-top: 5px;
 }
@@ -133,7 +133,7 @@
   align-items: center;
   gap: 12px;
   padding: 15px 0;
-  border-bottom: 1px solid #edf0f3;
+  border-bottom: 1px solid var(--line);
 }
 
 .nocfi-transaction-row:last-child {
@@ -150,11 +150,11 @@
 }
 
 .nocfi-transaction-icon.income {
-  background: #e7f6ef;
+  background: var(--positive-soft);
 }
 
 .nocfi-transaction-icon.expense {
-  background: #fff0e6;
+  background: var(--accent-soft);
 }
 
 .nocfi-transaction-info {
@@ -169,7 +169,7 @@
 }
 
 .nocfi-transaction-info strong {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 13px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -178,7 +178,7 @@
 
 .nocfi-transaction-info span,
 .nocfi-transaction-info small {
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 11px;
   margin-top: 5px;
 }
@@ -199,7 +199,7 @@
   display: block;
   padding: 15px 0 0;
   text-align: center;
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 12px;
   font-weight: 700;
 }
@@ -219,7 +219,7 @@
 }
 
 .nocfi-spending-details span {
-  color: #788695;
+  color: var(--text-muted);
 }
 
 .nocfi-spending-track,
@@ -227,7 +227,7 @@
   height: 7px;
   border-radius: 20px;
   overflow: hidden;
-  background: #edf0f3;
+  background: var(--surface-3);
 }
 
 .nocfi-spending-fill {
@@ -239,7 +239,7 @@
 .nocfi-spending-item > small {
   display: block;
   text-align: right;
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 10px;
   margin-top: 5px;
 }
@@ -288,7 +288,7 @@
 .nocfi-chart-empty {
   padding: 80px 10px;
   text-align: center;
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -305,20 +305,20 @@
   grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 12px;
   padding: 17px;
-  background: white;
-  border: 1px solid #e7ebf0;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 13px;
 }
 
 .nocfi-results-count {
   font-size: 12px;
-  color: #788695;
+  color: var(--text-muted);
 }
 
 .nocfi-transaction-list {
   padding: 0 17px;
-  background: white;
-  border: 1px solid #e7ebf0;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 13px;
 }
 
@@ -335,13 +335,13 @@
   margin-bottom: 15px;
   padding: 5px;
   border-radius: 10px;
-  background: #f1f4f7;
+  background: var(--surface-2);
 }
 
 .nocfi-form-type button {
   border: 0;
   background: transparent;
-  color: #788695;
+  color: var(--text-muted);
   border-radius: 7px;
   padding: 12px;
   cursor: pointer;
@@ -349,13 +349,13 @@
 }
 
 .nocfi-form-type button.active.expense {
-  background: white;
-  color: #d94b4b;
+  background: var(--surface);
+  color: var(--negative);
 }
 
 .nocfi-form-type button.active.income {
-  background: white;
-  color: #16865b;
+  background: var(--surface);
+  color: var(--positive);
 }
 
 .nocfi-transaction-actions {
@@ -365,7 +365,7 @@
 .nocfi-transaction-actions summary {
   cursor: pointer;
   list-style: none;
-  color: #788695;
+  color: var(--text-muted);
 }
 
 .nocfi-dropdown {
@@ -375,8 +375,8 @@
   z-index: 10;
   min-width: 120px;
   padding: 5px;
-  border: 1px solid #e7ebf0;
-  background: white;
+  border: 1px solid var(--line);
+  background: var(--surface);
   border-radius: 9px;
   box-shadow: 0 6px 20px #001f3d15;
 }
@@ -389,15 +389,15 @@
   border: 0;
   cursor: pointer;
   font-size: 12px;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-dropdown button:hover {
-  background: #f5f7fa;
+  background: var(--surface-2);
 }
 
 .danger-text {
-  color: #d94b4b !important;
+  color: var(--negative) !important;
 }
 
 /* Subscription */
@@ -423,7 +423,7 @@
 
 .nocfi-plan-price {
   margin: 15px 0;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-plan-price strong {
@@ -432,12 +432,12 @@
 }
 
 .nocfi-plan-price span {
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
 .nocfi-plan-description {
-  color: #788695;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -453,20 +453,20 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #33485b;
+  color: var(--text);
   font-size: 12px;
 }
 
 .nocfi-plan-features svg {
-  color: #16865b;
+  color: var(--positive);
   flex-shrink: 0;
 }
 
 .nocfi-plan-note {
   padding: 12px;
-  background: #fff5ed;
+  background: var(--accent-soft);
   border-radius: 9px;
-  color: #945b34;
+  color: var(--accent-text);
   font-size: 11px;
 }
 
@@ -487,12 +487,12 @@
 
 .nocfi-subscription-status-row > span,
 .nocfi-subscription-detail > span {
-  color: #788695;
+  color: var(--text-muted);
 }
 
 .nocfi-subscription-detail strong {
   text-align: right;
-  color: #001f3d;
+  color: var(--text-strong);
   overflow-wrap: anywhere;
 }
 
@@ -507,7 +507,7 @@
   align-items: center;
   gap: 15px;
   padding: 15px 0;
-  border-bottom: 1px solid #edf0f3;
+  border-bottom: 1px solid var(--line);
 }
 
 .nocfi-payment-row:last-child {
@@ -521,12 +521,12 @@
 }
 
 .nocfi-payment-row strong {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 13px;
 }
 
 .nocfi-payment-row small {
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 10px;
 }
 
@@ -539,8 +539,8 @@
 /* Shared UI */
 
 .nocfi-card {
-  background: white;
-  border: 1px solid #e7ebf0;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 20px;
 }
@@ -554,13 +554,13 @@
 }
 
 .nocfi-card-header h2 {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 15px;
   margin: 0 0 5px;
 }
 
 .nocfi-card-header p {
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 11px;
   margin: 0;
 }
@@ -575,28 +575,28 @@
 }
 
 .nocfi-badge.success {
-  color: #16865b;
-  background: #e7f6ef;
+  color: var(--positive);
+  background: var(--positive-soft);
 }
 
 .nocfi-badge.warning {
-  color: #946200;
-  background: #fff4df;
+  color: var(--warning);
+  background: var(--warning-soft);
 }
 
 .nocfi-badge.danger {
-  color: #d94b4b;
-  background: #fdecec;
+  color: var(--negative);
+  background: var(--negative-soft);
 }
 
 .nocfi-badge.neutral {
-  color: #536273;
-  background: #eef1f5;
+  color: var(--text-muted);
+  background: var(--surface-3);
 }
 
 .nocfi-badge.info {
-  color: #27658f;
-  background: #eaf4fb;
+  color: var(--text);
+  background: var(--surface-3);
 }
 
 .nocfi-empty-state {
@@ -611,12 +611,12 @@
 }
 
 .nocfi-empty-state h3 {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 14px;
 }
 
 .nocfi-empty-state p {
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -628,7 +628,7 @@
 }
 
 .nocfi-field label {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 12px;
   font-weight: 700;
 }
@@ -637,10 +637,10 @@
   width: 100%;
   min-height: 43px;
   padding: 10px 12px;
-  border: 1px solid #e2e8ef;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: white;
-  color: #172b3a;
+  background: var(--surface);
+  color: var(--text-strong);
   outline: none;
 }
 
@@ -650,7 +650,7 @@
 }
 
 .nocfi-error {
-  color: #d94b4b;
+  color: var(--negative);
   font-size: 11px;
 }
 
@@ -666,29 +666,29 @@
 }
 
 .nocfi-button.primary {
-  background: #001f3d;
+  background: var(--primary-bg);
   color: white;
 }
 
 .nocfi-button.secondary {
-  background: #fff0e6;
-  color: #945b34;
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .nocfi-button.outline {
-  background: white;
-  border: 1px solid #e2e8ef;
-  color: #001f3d;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-strong);
 }
 
 .nocfi-button.danger {
-  background: #fdecec;
-  color: #d94b4b;
+  background: var(--negative-soft);
+  color: var(--negative);
 }
 
 .nocfi-button.ghost {
   background: transparent;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-button.sm {
@@ -723,7 +723,7 @@
 }
 
 .nocfi-progress-fill.navy {
-  background: #001f3d;
+  background: var(--primary-bg);
 }
 
 .nocfi-progress-fill.orange {
@@ -753,7 +753,7 @@
   max-height: 90dvh;
   overflow-y: auto;
   border-radius: 15px;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 15px 50px #001f3d25;
 }
 
@@ -764,13 +764,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 17px 20px;
-  background: white;
-  border-bottom: 1px solid #edf0f3;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .nocfi-modal-header h2 {
   margin: 0;
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 16px;
 }
 
@@ -785,8 +785,8 @@
   height: 35px;
   border: 0;
   border-radius: 50%;
-  background: #f1f4f7;
-  color: #001f3d;
+  background: var(--surface-2);
+  color: var(--text-strong);
   cursor: pointer;
 }
 
@@ -851,7 +851,7 @@
 
 .nocfi-app-shell {
   min-height: 100dvh;
-  background: #f6f8fa;
+  background: var(--surface-2);
 }
 
 .nocfi-app-content {
@@ -874,7 +874,7 @@
   gap: 8px;
   padding: 11px 16px;
   border-radius: 9px;
-  background: #001f3d;
+  background: var(--primary-bg);
   color: white;
   text-decoration: none;
   font-size: 12px;
@@ -882,7 +882,7 @@
 }
 
 .nocfi-back-link {
-  color: #001f3d;
+  color: var(--text-strong);
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
@@ -892,16 +892,16 @@
   width: 100%;
   max-width: 600px;
   padding: 22px;
-  border: 1px solid #e7ebf0;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: white;
+  background: var(--surface);
 }
 
 .nocfi-empty-message {
   padding: 20px;
   border-radius: 10px;
-  background: white;
-  color: #788695;
+  background: var(--surface);
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -916,8 +916,8 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
-  border-top: 1px solid #e7ebf0;
-  background: rgb(255 255 255 / 96%);
+  border-top: 1px solid var(--line);
+  background: var(--bar-bg);
   backdrop-filter: blur(16px);
 }
 
@@ -929,7 +929,7 @@
   justify-content: center;
   gap: 5px;
   padding: 5px 2px;
-  color: #8995a3;
+  color: var(--text-muted);
   text-decoration: none;
   font-size: 10px;
   font-weight: 600;
@@ -937,7 +937,7 @@
 }
 
 .nocfi-bottom-nav-item.active {
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-bottom-nav-item.active svg {
@@ -954,7 +954,7 @@
     left: 50%;
     width: min(100%, 650px);
     transform: translateX(-50%);
-    border: 1px solid #e7ebf0;
+    border: 1px solid var(--line);
     border-bottom: 0;
     border-radius: 15px 15px 0 0;
   }
@@ -979,8 +979,8 @@
 
 .nocfi-landing {
   min-height: 100vh;
-  background: #fff;
-  color: #001f3d;
+  background: var(--surface);
+  color: var(--text-strong);
 }
 
 .nocfi-header {
@@ -997,7 +997,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 25px;
   font-weight: 850;
   text-decoration: none;
@@ -1013,7 +1013,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #001f3d;
+  background: var(--primary-bg);
   display: grid;
   place-items: center;
   color: #ed985f !important;
@@ -1027,12 +1027,12 @@
 
 .nocfi-header-nav a {
   text-decoration: none;
-  color: #001f3d;
+  color: var(--text-strong);
   font-weight: 600;
 }
 
 .nocfi-header-nav .nocfi-nav-button {
-  background: #001f3d;
+  background: var(--primary-bg);
   color: white;
   padding: 12px 20px;
   border-radius: 9px;
@@ -1068,7 +1068,7 @@
 
 .nocfi-hero-description {
   max-width: 480px;
-  color: #637386;
+  color: var(--text-muted);
   font-size: 17px;
   line-height: 1.8;
 }
@@ -1085,7 +1085,7 @@
   display: inline-block;
   padding: 15px 24px;
   border-radius: 9px;
-  background: #001f3d;
+  background: var(--primary-bg);
   color: white;
   text-decoration: none;
   font-weight: 700;
@@ -1094,11 +1094,11 @@
 .nocfi-primary-button:hover,
 .nocfi-nav-button:hover {
   background: #ed985f;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-secondary-button {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -1106,21 +1106,21 @@
 
 .nocfi-tagline {
   margin-top: 35px;
-  color: #8a96a3;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
 .nocfi-preview {
   padding: 25px;
   border-radius: 24px;
-  background: #f2f5f8;
+  background: var(--surface-2);
 }
 
 .nocfi-preview-card {
   padding: 28px;
-  border: 1px solid #e6ebf0;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 20px 60px #001f3d12;
 }
 
@@ -1133,7 +1133,7 @@
 .nocfi-preview-label,
 .nocfi-preview-transaction span {
   display: block;
-  color: #8793a1;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -1148,7 +1148,7 @@
   width: 45px;
   height: 45px;
   border-radius: 12px;
-  background: #fff0e6;
+  background: var(--accent-soft);
   color: #ed985f;
   font-size: 23px;
   font-weight: 800;
@@ -1157,7 +1157,7 @@
 .nocfi-preview-divider {
   height: 1px;
   margin: 25px 0;
-  background: #edf0f3;
+  background: var(--surface-3);
 }
 
 .nocfi-preview-stats {
@@ -1167,7 +1167,7 @@
 }
 
 .nocfi-preview-stats span {
-  color: #8793a1;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -1178,11 +1178,11 @@
 }
 
 .nocfi-income {
-  color: #16875d !important;
+  color: var(--positive) !important;
 }
 
 .nocfi-expense {
-  color: #d85b55 !important;
+  color: var(--negative) !important;
 }
 
 .nocfi-preview-activity {
@@ -1205,7 +1205,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 0;
-  border-top: 1px solid #edf0f3;
+  border-top: 1px solid var(--line);
 }
 
 .nocfi-transaction-icon {
@@ -1214,7 +1214,7 @@
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: #f2f5f8;
+  background: var(--surface-2);
 }
 
 .nocfi-preview-transaction > div:nth-child(2) {
@@ -1231,14 +1231,14 @@
 
 .nocfi-preview-disclaimer {
   margin: 15px 0 0;
-  color: #9aa4af;
+  color: var(--text-muted);
   text-align: center;
   font-size: 10px;
 }
 
 .nocfi-features {
   padding: 90px 28px;
-  background: #f7f9fb;
+  background: var(--surface-2);
 }
 
 .nocfi-section-heading {
@@ -1263,9 +1263,9 @@
 
 .nocfi-feature {
   padding: 30px;
-  border: 1px solid #e7ebef;
+  border: 1px solid var(--line);
   border-radius: 15px;
-  background: white;
+  background: var(--surface);
 }
 
 .nocfi-feature > span {
@@ -1279,7 +1279,7 @@
 
 .nocfi-feature p,
 .nocfi-final-cta p {
-  color: #718093;
+  color: var(--text-muted);
   line-height: 1.7;
 }
 
@@ -1299,7 +1299,7 @@
 
 .nocfi-footer {
   padding: 30px 25px;
-  border-top: 1px solid #edf0f3;
+  border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1310,7 +1310,7 @@
 .nocfi-footer p,
 .nocfi-footer small,
 .nocfi-footer > span {
-  color: #8793a1;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -1367,8 +1367,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #f5f7fa;
-  color: #001f3d;
+  background: var(--surface-2);
+  color: var(--text-strong);
 }
 
 .nocfi-auth-logo {
@@ -1377,7 +1377,7 @@
   font-weight: 850;
   letter-spacing: -1.5px;
   text-decoration: none;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-auth-logo span:last-child {
@@ -1391,9 +1391,9 @@
 
 .nocfi-auth-card {
   padding: 38px;
-  border: 1px solid #e7ebef;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 15px 45px #001f3d0b;
 }
 
@@ -1412,7 +1412,7 @@
 
 .nocfi-auth-heading p {
   margin-bottom: 28px;
-  color: #7b8795;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1438,11 +1438,11 @@
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1px solid #dce2e8;
+  border: 1px solid var(--line);
   border-radius: 9px;
   outline: none;
-  background: white;
-  color: #001f3d;
+  background: var(--surface);
+  color: var(--text-strong);
   font: inherit;
 }
 
@@ -1457,7 +1457,7 @@
   margin-top: 5px;
   border: 0;
   border-radius: 9px;
-  background: #001f3d;
+  background: var(--primary-bg);
   color: white;
   font-size: 15px;
   font-weight: 700;
@@ -1466,18 +1466,18 @@
 
 .nocfi-auth-submit:hover {
   background: #ed985f;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-auth-switch {
   margin: 25px 0 0;
   text-align: center;
-  color: #7b8795;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
 .nocfi-auth-switch a {
-  color: #001f3d;
+  color: var(--text-strong);
   font-weight: 750;
   text-decoration: none;
 }
@@ -1491,18 +1491,18 @@
 }
 
 .nocfi-auth-error {
-  background: #fff0ef;
-  color: #b42318;
+  background: var(--negative-soft);
+  color: var(--negative);
 }
 
 .nocfi-auth-success {
-  background: #eaf8f0;
-  color: #16875d;
+  background: var(--positive-soft);
+  color: var(--positive);
 }
 
 .nocfi-auth-footer {
   margin-top: 30px;
-  color: #929daa;
+  color: var(--text-muted);
   font-size: 11px;
   text-align: center;
 }
@@ -1524,7 +1524,7 @@
   font-size: 1.55rem;
   font-weight: 750;
   margin: 12px 0;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 .nocfi-row {
@@ -1550,8 +1550,8 @@
   display: inline-flex;
   padding: 5px 10px;
   border-radius: 20px;
-  background: #eef3f7;
-  color: #001f3d;
+  background: var(--surface-3);
+  color: var(--text-strong);
   font-size: 0.78rem;
   text-transform: capitalize;
 }
@@ -1574,7 +1574,7 @@
 
 .nocfi-muted {
   display: block;
-  color: #718096;
+  color: var(--text-muted);
   font-size: 0.85rem;
   margin-bottom: 4px;
 }
@@ -1589,7 +1589,7 @@
   width: 100%;
   height: 9px;
   overflow: hidden;
-  background: #edf1f5;
+  background: var(--surface-3);
   border-radius: 20px;
   margin: 16px 0 10px;
 }
@@ -1606,7 +1606,7 @@
   gap: 5px;
   padding: 5px;
   margin-bottom: 24px;
-  background: #e9eef3;
+  background: var(--surface-3);
   border-radius: 14px;
 }
 
@@ -1615,7 +1615,7 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #788695;
+  color: var(--text-muted);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -1623,14 +1623,14 @@
 }
 
 .nocfi-transaction-toggle button.active.expense {
-  background: #fff0e9;
-  color: #c66a3c;
+  background: var(--accent-soft);
+  color: var(--accent-text);
   box-shadow: 0 2px 8px rgba(0, 31, 61, 0.06);
 }
 
 .nocfi-transaction-toggle button.active.income {
-  background: #e8f5ed;
-  color: #28764b;
+  background: var(--positive-soft);
+  color: var(--positive);
   box-shadow: 0 2px 8px rgba(0, 31, 61, 0.06);
 }
 
@@ -1645,15 +1645,11 @@
    ========================================================= */
 :root {
   color-scheme: light;
-  --nocfi-navy: #001f3d;
-  --nocfi-orange: #ed985f;
-  --nocfi-page: #f4f6f8;
-  --nocfi-border: #e8edf2;
   --nocfi-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 * { box-sizing: border-box; }
 html, body { min-height: 100%; margin: 0; background: var(--nocfi-page); }
-body { color: var(--nocfi-navy); overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+body { color: var(--text-strong); overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
 button, input, select, textarea { font: inherit; touch-action: manipulation; }
 
 .nocfi-app-shell {
@@ -1673,7 +1669,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   gap: 12px; flex-wrap: wrap; margin: 2px 0 4px;
 }
 .nocfi-page-heading h1, .nocfi-page-heading h2 {
-  margin: 0; color: var(--nocfi-navy); font-size: 22px; line-height: 1.2; letter-spacing: -.55px;
+  margin: 0; color: var(--text-strong); font-size: 22px; line-height: 1.2; letter-spacing: -.55px;
 }
 .nocfi-add-button, .nocfi-button, .nocfi-primary-button, .nocfi-auth-submit {
   min-height: 46px; border-radius: 12px;
@@ -1693,7 +1689,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 .nocfi-quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .nocfi-quick-action {
-  min-height: 72px; gap: 9px; padding: 11px 9px; border-radius: 13px; background: #fff;
+  min-height: 72px; gap: 9px; padding: 11px 9px; border-radius: 13px; background: var(--surface);
 }
 .nocfi-quick-icon { width: 35px; height: 35px; border-radius: 11px; }
 .nocfi-quick-action strong { font-size: 11px; line-height: 1.3; }
@@ -1712,7 +1708,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 .nocfi-report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .nocfi-report-stat {
   min-width: 0; padding: 14px; border: 1px solid var(--nocfi-border);
-  border-radius: 14px; background: #fff;
+  border-radius: 14px; background: var(--surface);
 }
 .nocfi-report-stat strong { margin-top: 10px; font-size: 17px; overflow-wrap: anywhere; }
 .nocfi-chart-container { height: 250px; }
@@ -1762,16 +1758,16 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   width: 100%; max-width: 520px; min-height: 66px; margin: 0 auto;
   padding: 8px 7px calc(8px + var(--nocfi-safe-bottom));
   border: 0; border-top: 1px solid var(--nocfi-border); border-radius: 0;
-  background: rgb(255 255 255 / 97%); box-shadow: 0 -5px 20px rgb(0 31 61 / 5%);
+  background: var(--bar-bg); box-shadow: 0 -5px 20px rgb(0 31 61 / 5%);
   backdrop-filter: blur(18px);
 }
 .nocfi-bottom-nav-item {
   display: flex; min-width: 0; min-height: 48px; flex-direction: column;
   align-items: center; justify-content: center; gap: 4px; padding: 5px 2px;
-  color: #8995a3; text-decoration: none; font-size: 10px; font-weight: 600;
+  color: var(--text-muted); text-decoration: none; font-size: 10px; font-weight: 600;
 }
 .nocfi-bottom-nav-item svg { width: 21px; height: 21px; }
-.nocfi-bottom-nav-item.active { color: var(--nocfi-navy); }
+.nocfi-bottom-nav-item.active { color: var(--text-strong); }
 
 .nocfi-auth-page {
   min-height: 100svh; padding: max(24px, env(safe-area-inset-top)) 18px max(24px, var(--nocfi-safe-bottom));
@@ -1787,7 +1783,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 
 /* Desktop presents the same phone-sized app, not a desktop dashboard. */
 @media (min-width: 700px) {
-  body { background: #e9edf1; }
+  body { background: var(--surface-3); }
   .nocfi-app-shell {
     min-height: 100svh; border-right: 1px solid rgb(0 31 61 / 5%);
     border-left: 1px solid rgb(0 31 61 / 5%);
@@ -1836,7 +1832,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 
 .nocfi-settings-integration-icon.google-icon {
-  background: #f1f5f9;
+  background: var(--surface-2);
   color: #4285f4;
 }
 
@@ -1849,13 +1845,13 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 
 .nocfi-settings-integration-info strong {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 13px;
 }
 
 .nocfi-settings-integration-info span,
 .nocfi-settings-integration-info small {
-  color: #788695;
+  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -1877,8 +1873,8 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   margin: 14px 0 0;
   padding: 11px;
   border-radius: 10px;
-  background: #f3f6f8;
-  color: #788695;
+  background: var(--surface-2);
+  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.6;
 }
@@ -1890,19 +1886,19 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 
 .nocfi-settings-feature strong {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 13px;
 }
 
 .nocfi-settings-feature p {
   margin: 5px 0;
-  color: #788695;
+  color: var(--text-muted);
   font-size: 11px;
   line-height: 1.6;
 }
 
 .nocfi-settings-link {
-  color: #945b34;
+  color: var(--accent-text);
   font-size: 11px;
   font-weight: 750;
   text-decoration: none;
@@ -1915,7 +1911,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 .nocfi-settings-account-examples > span {
   display: block;
   margin-bottom: 8px;
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 10px;
 }
 
@@ -1928,8 +1924,8 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 .nocfi-settings-account-examples > div span {
   padding: 7px 10px;
   border-radius: 20px;
-  background: #f1f4f7;
-  color: #536273;
+  background: var(--surface-2);
+  color: var(--text-muted);
   font-size: 10px;
 }
 
@@ -1949,8 +1945,8 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   gap: 12px;
   min-height: 65px;
   padding: 11px 0;
-  border-bottom: 1px solid #edf0f3;
-  color: #001f3d;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-strong);
   text-decoration: none;
 }
 
@@ -1965,8 +1961,8 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   height: 38px;
   flex: 0 0 38px;
   border-radius: 11px;
-  background: #fff0e6;
-  color: #945b34;
+  background: var(--accent-soft);
+  color: var(--accent-text);
   font-size: 19px;
 }
 
@@ -1983,12 +1979,12 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 
 .nocfi-settings-menu-item small {
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 10px;
 }
 
 .nocfi-settings-chevron {
-  color: #8995a3;
+  color: var(--text-muted);
   font-size: 23px;
 }
 
@@ -1999,20 +1995,20 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 
 .nocfi-settings-security strong {
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 12px;
 }
 
 .nocfi-settings-security p {
   margin: 5px 0 10px;
-  color: #788695;
+  color: var(--text-muted);
   font-size: 11px;
   line-height: 1.6;
 }
 
 .nocfi-settings-footer {
   padding: 5px 0 15px;
-  color: #8995a3;
+  color: var(--text-muted);
   text-align: center;
   font-size: 10px;
 }
@@ -2035,10 +2031,10 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #f0d6d0;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff7f5;
-  color: #b84235;
+  background: var(--accent-soft);
+  color: var(--negative);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -2046,8 +2042,8 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 
 .nocfi-settings-security button:hover {
-  background: #ffebe7;
-  border-color: #e8b8ae;
+  background: var(--accent-soft);
+  border-color: var(--line-strong);
 }
 
 .nocfi-settings-security button:active {
@@ -2072,7 +2068,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
   margin: 4px 0 8px;
   font-size: 13px;
   line-height: 1.6;
-  color: #536174;
+  color: var(--text-muted);
 }
 
 .nocfi-terms-agreement input {
@@ -2115,17 +2111,17 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 .nocfi-settings-name-form label {
   font-size: 13px;
   font-weight: 600;
-  color: #536174;
+  color: var(--text-muted);
 }
 
 .nocfi-settings-name-form input {
   width: 100%;
   min-height: 46px;
   padding: 12px 14px;
-  border: 1px solid #dce3eb;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
-  color: #001f3d;
+  background: var(--surface);
+  color: var(--text-strong);
   font: inherit;
 }
 
@@ -2135,7 +2131,7 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 
 .nocfi-settings-name-form small {
-  color: #718096;
+  color: var(--text-muted);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -2148,11 +2144,11 @@ button, input, select, textarea { font: inherit; touch-action: manipulation; }
 }
 
 .nocfi-settings-message.success {
-  background: #edf8f1;
-  color: #267346;
+  background: var(--positive-soft);
+  color: var(--positive);
 }
 
 .nocfi-settings-message.error {
-  background: #fff1ef;
-  color: #b84235;
+  background: var(--negative-soft);
+  color: var(--negative);
 }

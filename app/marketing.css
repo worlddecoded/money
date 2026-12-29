@@ -3,8 +3,8 @@
 
 .nocfi-marketing {
   min-height: 100vh;
-  background: #f7f9fc;
-  color: #001f3d;
+  background: var(--surface-2);
+  color: var(--text-strong);
 }
 
 .nocfi-marketing-nav {
@@ -14,23 +14,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: #fff;
-  border-bottom: 1px solid #e9edf2;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
-.nocfi-marketing-logo,
-.nocfi-auth-brand {
-  color: #001f3d;
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: -1.5px;
-  text-decoration: none;
-}
 
-.nocfi-marketing-logo span,
-.nocfi-auth-brand span {
-  color: #ed985f;
-}
 
 .nocfi-marketing-nav nav,
 .nocfi-marketing-footer > div {
@@ -41,7 +29,7 @@
 
 .nocfi-marketing-nav nav a,
 .nocfi-marketing-footer a {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -55,7 +43,7 @@
 .nocfi-marketing-nav nav .nocfi-nav-cta {
   padding: 11px 19px;
   border-radius: 10px;
-  background: #001f3d;
+  background: var(--primary-bg);
   color: white;
 }
 
@@ -69,11 +57,11 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: #fff;
+  background: var(--surface);
 }
 
 .nocfi-marketing-label {
-  color: #d98248;
+  color: var(--accent-text);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 1.8px;
@@ -82,7 +70,7 @@
 .nocfi-marketing-hero h1 {
   max-width: 850px;
   margin: 20px 0;
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: clamp(36px, 6vw, 65px);
   font-weight: 850;
   line-height: 1.08;
@@ -95,7 +83,7 @@
 
 .nocfi-marketing-hero > p {
   max-width: 610px;
-  color: #718096;
+  color: var(--text-muted);
   font-size: 15px;
   line-height: 1.8;
 }
@@ -121,19 +109,19 @@
 }
 
 .nocfi-marketing-primary {
-  background: #001f3d;
+  background: var(--primary-bg);
   color: white;
 }
 
 .nocfi-marketing-primary:hover {
-  background: #103b60;
+  background: var(--primary-bg);
   transform: translateY(-2px);
 }
 
 .nocfi-marketing-secondary {
-  border: 1px solid #dce3eb;
-  background: white;
-  color: #001f3d;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-strong);
 }
 
 .nocfi-marketing-secondary:hover {
@@ -141,7 +129,7 @@
 }
 
 .nocfi-marketing-hero > small {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -158,9 +146,9 @@
 
 .nocfi-marketing-features > div {
   padding: 23px 20px;
-  border: 1px solid #e7edf3;
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: white;
+  background: var(--surface);
 }
 
 .nocfi-marketing-features > div > span {
@@ -177,7 +165,7 @@
 
 .nocfi-marketing-features p {
   margin: 0;
-  color: #718096;
+  color: var(--text-muted);
   font-size: 12px;
   line-height: 1.8;
 }
@@ -188,7 +176,7 @@
   margin: 20px 7% 75px;
   padding: 55px 25px;
   border-radius: 20px;
-  background: #001f3d;
+  background: var(--primary-bg);
   text-align: center;
   color: white;
 }
@@ -207,7 +195,7 @@
 
 .nocfi-marketing-cta .nocfi-marketing-primary {
   background: #ed985f;
-  color: #001f3d;
+  color: var(--text-strong);
 }
 
 /* Pricing */
@@ -224,7 +212,7 @@
 }
 
 .nocfi-pricing-hero p {
-  color: #718096;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -232,14 +220,14 @@
   width: min(100% - 32px, 440px);
   margin: 15px auto 65px;
   padding: 30px;
-  border: 1px solid #e4eaf0;
+  border: 1px solid var(--line);
   border-radius: 20px;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 15px 40px rgba(0, 31, 61, 0.07);
 }
 
 .nocfi-pricing-plan {
-  color: #d98248;
+  color: var(--accent-text);
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 1.3px;
@@ -247,7 +235,7 @@
 
 .nocfi-pricing-amount {
   margin: 18px 0 8px;
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 55px;
   font-weight: 850;
   letter-spacing: -2px;
@@ -259,14 +247,14 @@
 }
 
 .nocfi-pricing-amount small {
-  color: #8290a0;
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
 }
 
 .nocfi-pricing-description {
-  color: #718096;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.7;
 }
@@ -274,7 +262,7 @@
 .nocfi-pricing-divider {
   height: 1px;
   margin: 22px 0;
-  background: #e9edf2;
+  background: var(--surface-3);
 }
 
 .nocfi-pricing-card ul {
@@ -286,9 +274,9 @@
 .nocfi-pricing-card li {
   padding: 10px 0 10px 23px;
   position: relative;
-  color: #536477;
+  color: var(--text-muted);
   font-size: 13px;
-  border-bottom: 1px solid #f0f2f5;
+  border-bottom: 1px solid var(--line);
 }
 
 .nocfi-pricing-card li::before {
@@ -309,7 +297,7 @@
 .nocfi-pricing-note {
   display: block;
   margin-top: 15px;
-  color: #8290a0;
+  color: var(--text-muted);
   font-size: 11px;
   line-height: 1.7;
   text-align: center;
@@ -327,7 +315,7 @@
 }
 
 .nocfi-pricing-disclaimer p {
-  color: #718096;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -348,14 +336,14 @@
 
 .nocfi-terms-updated {
   margin-bottom: 30px;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .nocfi-terms > p,
 .nocfi-terms section p,
 .nocfi-terms section li {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.9;
 }
@@ -366,7 +354,7 @@
 
 .nocfi-terms section h2 {
   margin-bottom: 9px;
-  color: #001f3d;
+  color: var(--text-strong);
   font-size: 17px;
   font-weight: 800;
 }
@@ -378,7 +366,7 @@
 .nocfi-terms-back {
   display: inline-flex;
   margin-top: 35px;
-  color: #d98248;
+  color: var(--accent-text);
   font-size: 13px;
   font-weight: 750;
   text-decoration: none;
@@ -392,14 +380,14 @@
   flex-direction: column;
   align-items: center;
   gap: 15px;
-  border-top: 1px solid #e8edf2;
-  background: white;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
   text-align: center;
 }
 
 .nocfi-marketing-footer p {
   margin: 0;
-  color: #8290a0;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -409,121 +397,26 @@
 }
 
 .nocfi-marketing-footer > small {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 10px;
 }
 
 /* Authentication */
 
-.nocfi-auth-page {
-  min-height: 100vh;
-  padding: 25px 16px;
-  display: grid;
-  place-items: center;
-  background: #f5f7fa;
-}
 
-.nocfi-auth-card {
-  width: min(100%, 430px);
-  padding: 35px;
-  border: 1px solid #e8edf2;
-  border-radius: 20px;
-  background: white;
-  box-shadow: 0 15px 45px rgba(0, 31, 61, 0.07);
-}
 
-.nocfi-auth-brand {
-  display: inline-block;
-  margin-bottom: 40px;
-}
 
-.nocfi-auth-heading h1 {
-  margin: 12px 0;
-  color: #001f3d;
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
 
-.nocfi-auth-heading p {
-  color: #718096;
-  font-size: 13px;
-  line-height: 1.8;
-}
 
-.nocfi-auth-form {
-  margin-top: 25px;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
 
-.nocfi-auth-form label {
-  color: #001f3d;
-  font-size: 12px;
-  font-weight: 700;
-}
 
-.nocfi-auth-form input {
-  width: 100%;
-  min-height: 49px;
-  padding: 0 14px;
-  border: 1px solid #dce3eb;
-  border-radius: 10px;
-  outline: none;
-  color: #001f3d;
-  font-size: 14px;
-}
 
-.nocfi-auth-form input:focus {
-  border-color: #ed985f;
-  box-shadow: 0 0 0 3px rgba(237, 152, 95, 0.13);
-}
 
-.nocfi-auth-form button {
-  min-height: 49px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: 10px;
-  background: #001f3d;
-  color: white;
-  font-size: 13px;
-  font-weight: 750;
-  cursor: pointer;
-}
 
-.nocfi-auth-form button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
 
-.nocfi-auth-error,
-.nocfi-auth-success {
-  padding: 11px;
-  border-radius: 9px;
-  font-size: 12px;
-  line-height: 1.6;
-}
 
-.nocfi-auth-error {
-  background: #fff1f0;
-  color: #b84235;
-}
 
-.nocfi-auth-success {
-  background: #edf9f1;
-  color: #247344;
-}
 
-.nocfi-auth-back {
-  display: block;
-  margin-top: 24px;
-  color: #d98248;
-  font-size: 12px;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-}
 
 /* Mobile */
 
@@ -586,9 +479,6 @@
     padding: 50px 20px 65px;
   }
 
-  .nocfi-auth-card {
-    padding: 27px 22px;
-  }
 }
 
 @media (max-width: 380px) {

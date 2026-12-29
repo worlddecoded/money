@@ -27,7 +27,9 @@ export default function PaymentResult({ status, transactionId }: Props) {
         setMessage(
           response.ok && result.success
             ? "Payment confirmed. Your subscription is active."
-            : result.error || "Payment could not be confirmed."
+            : response.status === 401
+              ? "Please sign in again to confirm your payment."
+              : "Payment could not be confirmed. Refresh to try again."
         );
       } catch {
         setMessage("Payment could not be confirmed. Refresh to try again.");

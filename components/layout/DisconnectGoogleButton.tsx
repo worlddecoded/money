@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 
-export default function DisconnectGoogleButton() {
-  const router = useRouter();
+export default function DisconnectGoogleButton({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -17,7 +15,7 @@ export default function DisconnectGoogleButton() {
     try {
       const response = await fetch("/api/google/disconnect", { method: "POST" });
       if (!response.ok) throw new Error();
-      router.refresh();
+      onDone();
     } catch {
       setError("Unable to disconnect. Please try again.");
     } finally {

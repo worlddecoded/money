@@ -24,11 +24,7 @@ export default function TransactionsPage() {
           </Link>
         }
       />
-      <LocalTransactionManager
-        userId={userId}
-        accounts={[]}
-        categories={[]}
-      />
+      <LocalTransactionManager userId={userId} />
     </div>
   );
 }

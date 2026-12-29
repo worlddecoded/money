@@ -1,61 +1,53 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { authErrorMessage, emailError, newPasswordError } from "@/lib/errors";
 import { redirect } from "next/navigation";
 
-export async function signupAction(formData: FormData) {
+export type SignupState = {
+  errors?: Partial<Record<"name" | "email" | "password" | "confirmPassword" | "acceptTerms", string>>;
+  message?: string;
+  /** Set when the new account is already signed in. */
+  account?: { id: string; email: string };
+};
+
+export async function signupAction(_previous: SignupState, formData: FormData): Promise<SignupState> {
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  const confirmPassword = String(
-    formData.get("confirmPassword") ?? ""
-  );
+  const confirmPassword = String(formData.get("confirmPassword") ?? "");
 
-  if (!name || !email || !password || !confirmPassword) {
-    redirect("/signup?error=Complete%20all%20fields");
+  const errors: NonNullable<SignupState["errors"]> = {};
+  if (!name) errors.name = "Please enter your full name.";
+  else if (name.length > 100) errors.name = "Use 100 characters or fewer.";
+  if (emailError(email) || email.length > 254) errors.email = emailError(email) || "Please enter a valid email address.";
+  if (newPasswordError(password)) errors.password = newPasswordError(password);
+  if (!confirmPassword) errors.confirmPassword = "Please enter your password again.";
+  else if (password !== confirmPassword) errors.confirmPassword = "Passwords do not match.";
+  if (formData.get("acceptTerms") !== "yes") errors.acceptTerms = "Accept the Terms of Service to continue.";
+  if (Object.keys(errors).length) return { errors };
+
+  let account: SignupState["account"];
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: name } },
+    });
+    if (error) {
+      console.error("Signup failed:", error.message);
+      return { message: authErrorMessage(error, "We couldn’t create your account. Please try again.") };
+    }
+    if (data.session && data.user) account = { id: data.user.id, email };
+  } catch (error) {
+    console.error("Signup failed:", error);
+    return { message: "We couldn’t create your account. Please try again." };
   }
 
-  if (name.length > 100 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    redirect("/signup?error=Enter%20a%20valid%20name%20and%20email");
-  }
+  // The browser saves offline sign-in details before moving on to /setup.
+  if (account) return { account };
 
-  if (formData.get("acceptTerms") !== "yes") {
-    redirect("/signup?error=Accept%20the%20Terms%20of%20Service");
-  }
-
-  if (password.length > 72) {
-    redirect("/signup?error=Password%20must%20be%2072%20characters%20or%20fewer");
-  }
-
-  if (password.length < 8) {
-    redirect("/signup?error=Password%20must%20be%20at%20least%208%20characters");
-  }
-
-  if (password !== confirmPassword) {
-    redirect("/signup?error=Passwords%20do%20not%20match");
-  }
-
-  const supabase = await createClient();
-
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: name,
-      },
-    },
-  });
-
-  if (error) {
-    redirect("/signup?error=Could%20not%20create%20your%20account");
-  }
-
-  if (data.session) {
-    redirect("/app");
-  }
-
-  redirect(
-    "/login?message=Check%20your%20email%20to%20confirm%20your%20account"
-  );
+  // redirect() throws, so it stays outside the try block.
+  redirect("/login?message=Check%20your%20email%20to%20confirm%20your%20account");
 }

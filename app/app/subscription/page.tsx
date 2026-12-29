@@ -11,35 +11,19 @@ export const dynamic = "force-dynamic";
 
 const GRACE_PERIOD_DAYS = 5;
 
-function currentStatus(row: {
-  status: Subscription["status"];
-  current_period_end: string | null;
-}): Subscription["status"] {
-  if (row.status === "cancelled") {
-    return "cancelled";
-  }
+function currentStatus(status: string, periodEnd: string | null, graceEnd: string | null): Subscription["status"] {
+  if (status === "cancelled") return "cancelled";
 
-  if (!row.current_period_end) {
-    return row.status;
+  if (!periodEnd) {
+    return status === "active" ? "active" : status === "expired" ? "expired" : "inactive";
   }
 
   const now = new Date();
-  const paymentDue = new Date(row.current_period_end);
+  const due = new Date(periodEnd);
+  const end = graceEnd ? new Date(graceEnd) : new Date(due.getTime() + GRACE_PERIOD_DAYS * 86_400_000);
 
-  const gracePeriodEnd = new Date(paymentDue);
-  gracePeriodEnd.setDate(
-    gracePeriodEnd.getDate() + GRACE_PERIOD_DAYS
-  );
-
-  if (now < paymentDue) {
-    return "active";
-  }
-
-  if (now < gracePeriodEnd) {
-    return "past_due";
-  }
-
-  return "expired";
+  if (now < due) return "active";
+  return now < end ? "past_due" : "expired";
 }
 
 export default async function SubscriptionPage() {
@@ -60,59 +44,47 @@ export default async function SubscriptionPage() {
   ] = await Promise.all([
     supabase
       .from("subscriptions")
-      .select(
-        "id, status, amount, currency, current_period_start, current_period_end, next_payment_due"
-      )
+      .select("*")
       .eq("user_id", user.id)
       .maybeSingle(),
 
     supabase
       .from("payments")
-      .select(
-        "id, transaction_reference, amount, currency, status, paid_at, created_at"
-      )
+      .select("*")
       .eq("user_id", user.id)
       .order("created_at", { ascending: false })
       .limit(30),
   ]);
 
-  if (subscriptionError) {
-    console.error("Subscription query failed:", subscriptionError);
+  if (subscriptionError || paymentError) {
+    console.error("Subscription query failed:", subscriptionError ?? paymentError);
 
     return (
       <div className="nocfi-page">
-        <h2>Unable to load subscription</h2>
-        <p>{subscriptionError.message}</p>
+        <h2>Unable to load your subscription</h2>
+        <p>Please try again in a moment.</p>
       </div>
     );
   }
 
-  if (paymentError) {
-    console.error("Payment history query failed:", paymentError);
+  const row = subscriptionData;
+  const periodEnd: string | null = row?.billing_end ?? row?.current_period_end ?? null;
 
-    return (
-      <div className="nocfi-page">
-        <h2>Unable to load payment history</h2>
-        <p>{paymentError.message}</p>
-      </div>
-    );
-  }
-
-  const subscription: Subscription | null = subscriptionData
+  const subscription: Subscription | null = row
     ? {
-        id: subscriptionData.id,
-        status: currentStatus(subscriptionData),
-        amount: Number(subscriptionData.amount),
-        currency: subscriptionData.currency,
-        current_period_start: subscriptionData.current_period_start,
-        current_period_end: subscriptionData.current_period_end,
-        next_payment_date: subscriptionData.next_payment_due,
+        id: row.id,
+        status: currentStatus(row.status, periodEnd, row.grace_period_end ?? null),
+        amount: Number(row.amount),
+        currency: row.currency,
+        current_period_start: row.billing_start ?? row.current_period_start ?? null,
+        current_period_end: periodEnd,
+        next_payment_date: row.next_payment_due ?? periodEnd,
       }
     : null;
 
   const payments: PaymentRecord[] = (paymentData ?? []).map((payment) => ({
     id: payment.id,
-    reference: payment.transaction_reference,
+    reference: payment.reference ?? payment.transaction_reference,
     amount: Number(payment.amount),
     currency: payment.currency,
     status: payment.status as PaymentRecord["status"],

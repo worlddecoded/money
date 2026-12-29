@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { saveOfflineDeviceSession } from "@/lib/offline/device-session";
@@ -8,6 +9,9 @@ import {
   saveOfflineCredential,
   verifyOfflineCredential,
 } from "@/lib/offline/offline-credentials";
+import PasswordInput from "@/components/forms/PasswordInput";
+import TextField from "@/components/forms/TextField";
+import { OFFLINE_MESSAGE, authErrorMessage, emailError, isNetworkError } from "@/lib/errors";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -16,13 +20,14 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({ email: "", password: "" });
 
   async function offlineLogin() {
     const credential = await verifyOfflineCredential(email, password);
 
     if (!credential) {
       setError(
-        "Offline sign-in failed. This device has no saved offline credentials for this email, or the password is incorrect. Connect to the internet and sign in first."
+        `${OFFLINE_MESSAGE} To sign in offline, use an email and password that have already signed in on this device.`
       );
       return;
     }
@@ -40,11 +45,14 @@ export default function LoginForm() {
     e.preventDefault();
     setError("");
 
-    if (!email.trim() || !password) {
-      setError("Enter your email and password.");
-      return;
-    }
+    if (loading) return;
 
+    const next = {
+      email: emailError(email),
+      password: password ? "" : "Please enter your password.",
+    };
+    setFieldErrors(next);
+    if (next.email || next.password) return;
     setLoading(true);
 
     try {
@@ -63,15 +71,17 @@ export default function LoginForm() {
           });
 
         if (authError) {
-          // Invalid credentials should not be bypassed by offline login.
-          setError(
-            authError.message || "Unable to sign in."
-          );
+          if (isNetworkError(authError)) {
+            await offlineLogin();
+            return;
+          }
+          // Wrong credentials must never fall through to offline sign-in.
+          setError(authErrorMessage(authError, "We couldn’t sign you in. Please try again."));
           return;
         }
 
         if (!data.user) {
-          setError("Unable to verify your account.");
+          setError("We couldn’t verify your account. Please try again.");
           return;
         }
 
@@ -96,54 +106,26 @@ export default function LoginForm() {
 
         router.replace("/app");
         router.refresh();
-      } catch (networkError) {
-        console.warn("Online sign-in unavailable:", networkError);
-
-        // Network failure: attempt local verification.
+      } catch (unexpected) {
+        if (!isNetworkError(unexpected)) throw unexpected;
         await offlineLogin();
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "An unexpected error occurred."
-      );
+      console.error("Sign-in failed:", err);
+      setError(authErrorMessage(err));
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="nocfi-auth-form">
-      <div className="nocfi-field">
-        <label htmlFor="email">Email address</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
-          autoComplete="email"
-          maxLength={254}
-          autoCapitalize="none"
-          spellCheck={false}
-          required
-        />
-      </div>
-
-      <div className="nocfi-field">
-        <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter your password"
-          autoComplete="current-password"
-          maxLength={128}
-          required
-        />
-      </div>
+    <form onSubmit={handleSubmit} className="nocfi-auth-form" noValidate>
+      <TextField id="email" type="email" label="Email address" placeholder="you@example.com"
+        autoComplete="email" maxLength={254} autoCapitalize="none" spellCheck={false}
+        value={email} onChange={(e) => setEmail(e.target.value)} error={fieldErrors.email} />
+      <PasswordInput id="password" label="Password" placeholder="Enter your password"
+        autoComplete="current-password" maxLength={128} value={password}
+        onChange={(e) => setPassword(e.target.value)} error={fieldErrors.password} />
 
       {error && (
         <p className="nocfi-auth-error" role="alert">
@@ -151,13 +133,13 @@ export default function LoginForm() {
         </p>
       )}
 
-      <button
-        type="submit"
-        className="nocfi-auth-submit"
-        disabled={loading}
-      >
-        {loading ? "Signing in..." : "Sign in"}
+      <button type="submit" className="nocfi-auth-submit" disabled={loading}>
+        {loading ? "Signing in…" : "Sign in"}
       </button>
+
+      <p className="nocfi-auth-switch">
+        <Link href="/forgot-password">Forgot your password?</Link>
+      </p>
     </form>
   );
 }

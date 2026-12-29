@@ -1,139 +1,54 @@
-
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { synchronizeTransactions } from "@/lib/offline/sync-engine";
-import { getSyncStatus } from "@/lib/offline/status";
+import { LOCAL_CHANGE } from "@/lib/offline/events";
 
 const RETRY_INTERVAL = 6 * 60 * 1000;
+const REFRESH_AFTER = 2 * 60 * 1000;
 
+/** Background sync: on open, after local edits, on reconnect and on return to the app. */
 export function useSync(userId: string) {
-  const [online, setOnline] = useState(
-    typeof navigator !== "undefined" ? navigator.onLine : false
-  );
-  const [pending, setPending] = useState(0);
-  const [syncing, setSyncing] = useState(false);
-  const [lastError, setLastError] = useState("");
-  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
-
-  const running = useRef(false);
-  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const mounted = useRef(true);
-
-  const refreshStatus = useCallback(async () => {
-    if (!userId) return;
-
-    const status = await getSyncStatus(userId);
-
-    if (!mounted.current) return;
-
-    setOnline(status.online);
-    setPending(status.pending);
-
-    return status;
-  }, [userId]);
-
-  const stopRetry = useCallback(() => {
-    if (retryTimer.current) {
-      clearTimeout(retryTimer.current);
-      retryTimer.current = null;
-    }
-  }, []);
-
-  const scheduleRetry = useCallback(() => {
-    stopRetry();
-
-    if (!navigator.onLine || !userId) return;
-
-    retryTimer.current = setTimeout(() => {
-      void sync();
-    }, RETRY_INTERVAL);
-  }, [stopRetry, userId]);
-
-  const sync = useCallback(async () => {
-    if (!userId || !navigator.onLine || running.current) return;
-
-    running.current = true;
-    stopRetry();
-
-    setSyncing(true);
-    setLastError("");
-
-    try {
-      const result = await synchronizeTransactions(userId);
-
-      if (result.syncedAt) {
-        setLastSyncedAt(result.syncedAt);
-      }
-
-      const status = await refreshStatus();
-
-      // Stop checking when every pending change has been synchronized.
-      if (status && status.pending > 0) {
-        scheduleRetry();
-      }
-    } catch (error) {
-      setLastError(
-        error instanceof Error
-          ? error.message
-          : "Google Sheets synchronization failed."
-      );
-
-      // Retry failed synchronization after six minutes.
-      scheduleRetry();
-    } finally {
-      running.current = false;
-      setSyncing(false);
-      await refreshStatus();
-    }
-  }, [userId, stopRetry, refreshStatus, scheduleRetry]);
-
   useEffect(() => {
     if (!userId) return;
 
-    mounted.current = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let lastRun = 0;
+    let stopped = false;
 
-    const onlineHandler = () => {
-      setOnline(true);
-      stopRetry();
-      void sync();
+    const schedule = (delay: number) => {
+      clearTimeout(timer);
+      if (!stopped) timer = setTimeout(sync, delay);
     };
 
-    const offlineHandler = () => {
-      setOnline(false);
-      stopRetry();
-    };
-
-    const focusHandler = () => {
-      void refreshStatus();
-    };
-
-    window.addEventListener("online", onlineHandler);
-    window.addEventListener("offline", offlineHandler);
-    window.addEventListener("focus", focusHandler);
-
-    void refreshStatus().then((status) => {
-      if (status && status.pending > 0 && navigator.onLine) {
-        void sync();
+    async function sync() {
+      if (stopped || !navigator.onLine) return;
+      lastRun = Date.now();
+      try {
+        await synchronizeTransactions(userId);
+      } catch (error) {
+        console.warn("Sync will be retried:", error);
+        schedule(RETRY_INTERVAL);
       }
-    });
+    }
+
+    const onChange = () => schedule(1500);
+    const onOnline = () => schedule(0);
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && Date.now() - lastRun > REFRESH_AFTER) schedule(0);
+    };
+
+    window.addEventListener(LOCAL_CHANGE, onChange);
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisible);
+    schedule(0);
 
     return () => {
-      mounted.current = false;
-      stopRetry();
-      window.removeEventListener("online", onlineHandler);
-      window.removeEventListener("offline", offlineHandler);
-      window.removeEventListener("focus", focusHandler);
+      stopped = true;
+      clearTimeout(timer);
+      window.removeEventListener(LOCAL_CHANGE, onChange);
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [userId, sync, refreshStatus, stopRetry]);
-
-  return {
-    online,
-    pending,
-    syncing,
-    lastError,
-    lastSyncedAt,
-    sync,
-    refreshStatus,
-  };
+  }, [userId]);
 }

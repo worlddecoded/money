@@ -10,6 +10,7 @@ import {
   type OfflineTransactionWithNames,
 } from "@/lib/offline/transactions";
 import type { TransactionType } from "@/types/finance";
+import { DATA_SYNCED, LOCAL_CHANGE } from "@/lib/offline/events";
 
 type CreateInput = {
   user_id: string;
@@ -29,16 +30,8 @@ export function useOfflineTransactions(userId: string) {
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
-    if (!userId) {
-      setTransactions([]);
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-
     try {
-      const data = await getOfflineTransactions(userId);
+      const data = userId ? await getOfflineTransactions(userId) : [];
       setTransactions(data);
     } finally {
       setLoading(false);
@@ -46,17 +39,12 @@ export function useOfflineTransactions(userId: string) {
   }, [userId]);
 
   useEffect(() => {
-    void refresh();
-
     const handleChange = () => void refresh();
+    const events = ["focus", LOCAL_CHANGE, DATA_SYNCED];
 
-    window.addEventListener("focus", handleChange);
-    window.addEventListener("online", handleChange);
-
-    return () => {
-      window.removeEventListener("focus", handleChange);
-      window.removeEventListener("online", handleChange);
-    };
+    queueMicrotask(handleChange);
+    events.forEach((name) => window.addEventListener(name, handleChange));
+    return () => events.forEach((name) => window.removeEventListener(name, handleChange));
   }, [refresh]);
 
   const create = useCallback(

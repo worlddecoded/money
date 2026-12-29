@@ -79,7 +79,7 @@ export default function TermsPage() {
             provide the backup and synchronisation features you request.
           </p>
           <p>
-            Your use of Google services is also subject to Google's own
+            Your use of Google services is also subject to Google’s own
             terms and privacy policies. You can disconnect your Google
             account through the available NOCFI settings.
           </p>

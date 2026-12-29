@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 
 import { getAuthenticatedUser } from "@/lib/auth";
@@ -18,13 +19,16 @@ export async function POST() {
       );
     }
 
-    const { data: connection, error } = await supabaseAdmin
-      .from("google_connections")
-      .select("refresh_token_encrypted")
-      .eq("user_id", user.id)
-      .maybeSingle();
+    const { data: connection, error: lookupError } =
+      await supabaseAdmin
+        .from("google_connections")
+        .select("refresh_token_encrypted")
+        .eq("user_id", user.id)
+        .maybeSingle();
 
-    if (error) throw error;
+    if (lookupError) {
+      throw lookupError;
+    }
 
     if (connection?.refresh_token_encrypted) {
       try {
@@ -36,26 +40,46 @@ export async function POST() {
 
         await oauth.revokeToken(token);
       } catch (error) {
-        console.error("Google token revocation failed:", error);
+        console.error(
+          "Google token revocation failed:",
+          error
+        );
       }
     }
 
-    const { error: deleteError } = await supabaseAdmin
+    // Keep the database row and spreadsheet_id.
+    // Clear credentials and mark the connection disconnected.
+    const { error: updateError } = await supabaseAdmin
       .from("google_connections")
-      .delete()
+      .update({
+        is_connected: false,
+        refresh_token_encrypted: null,
+        access_token_encrypted: null,
+        token_expires_at: null,
+        scopes: [],
+        updated_at: new Date().toISOString(),
+      })
       .eq("user_id", user.id);
 
-    if (deleteError) throw deleteError;
+    if (updateError) {
+      throw updateError;
+    }
 
     return NextResponse.json({
       success: true,
-      message: "Google account disconnected",
+      message:
+        "Google disconnected. Your existing spreadsheet has been preserved.",
     });
   } catch (error) {
-    console.error("Google disconnect error:", error);
+    console.error(
+      "Google disconnect error:",
+      error
+    );
 
     return NextResponse.json(
-      { error: "Unable to disconnect Google account" },
+      {
+        error: "Unable to disconnect Google account",
+      },
       { status: 500 }
     );
   }

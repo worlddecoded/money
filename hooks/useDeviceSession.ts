@@ -8,7 +8,7 @@ export function useDeviceSession() {
   const [email, setEmail] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
 
-  useEffect(() => {
+  useEffect(() => queueMicrotask(() => {
     const session = getOfflineDeviceSession();
 
     if (session) {
@@ -17,7 +17,7 @@ export function useDeviceSession() {
     }
 
     setReady(true);
-  }, []);
+  }), []);
 
   return { userId, email, ready };
 }

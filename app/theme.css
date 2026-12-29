@@ -1,0 +1,87 @@
+/* Colour tokens. Change colours here, not in component styles. */
+:root {
+  color-scheme: light;
+  --page: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #f7f9fb;
+  --surface-3: #e8edf2;
+  --text: #183047;
+  --text-strong: #001f3d;
+  --text-muted: #697788;
+  --line: #e8edf2;
+  --line-strong: #c9d4df;
+  --primary-bg: #001f3d;
+  --accent-text: #945b34;
+  --positive: #16865b;
+  --negative: #c73e3a;
+  --warning: #8a5a00;
+  --info: #1f6f78;
+  --accent-soft: #fff0e6;
+  --positive-soft: #eaf8f0;
+  --negative-soft: #fdecec;
+  --warning-soft: #fff4df;
+  --info-soft: #eaf4fb;
+  --bar-bg: rgb(255 255 255 / 97%);
+  --chart-1: #001f3d;
+  --nocfi-navy: #001f3d;
+  --nocfi-orange: #ed985f;
+  --nocfi-page: var(--page);
+  --nocfi-bg: var(--page);
+  --nocfi-surface: var(--surface);
+  --nocfi-hover: var(--surface-2);
+  --nocfi-border: var(--line);
+  --nocfi-text: var(--text);
+  --nocfi-muted: var(--text-muted);
+  --nocfi-teal: var(--info);
+  --color-gray-300: var(--line);
+  --color-gray-500: var(--text-muted);
+  --color-red-50: var(--negative-soft);
+  --color-red-600: var(--negative);
+  --color-green-600: var(--positive);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #06111f;
+  --surface: #0e1d30;
+  --surface-2: #132539;
+  --surface-3: #1d334c;
+  --text: #d8e3ef;
+  --text-strong: #eef4fb;
+  --text-muted: #97a9bd;
+  --line: #21374f;
+  --line-strong: #37526e;
+  --primary-bg: #2a5a8c;
+  --accent-text: #f3b184;
+  --positive: #4fd19b;
+  --negative: #ff8b85;
+  --warning: #f0c466;
+  --info: #6fc3cc;
+  --accent-soft: #3a2a22;
+  --positive-soft: #10332a;
+  --negative-soft: #3d2127;
+  --warning-soft: #3a3018;
+  --info-soft: #132f45;
+  --bar-bg: rgb(10 24 41 / 97%);
+  --chart-1: #6ea8e0;
+}
+
+html, body { background: var(--page); color: var(--text-strong); }
+input, select, textarea { background-color: var(--surface); color: var(--text-strong); }
+option { background: var(--surface); color: var(--text-strong); }
+
+/* Charts are SVG rendered by Recharts */
+.recharts-cartesian-axis-tick-value, .recharts-legend-item-text { fill: var(--text-muted); }
+.recharts-cartesian-grid line { stroke: var(--line); }
+.recharts-default-tooltip { background: var(--surface) !important; border-color: var(--line) !important; color: var(--text-strong); border-radius: 10px; }
+.recharts-tooltip-cursor { fill: var(--surface-3); opacity: .5; }
+
+.nocfi-primary-button:hover, .nocfi-nav-button:hover, .nocfi-auth-submit:hover, .nocfi-marketing-cta .nocfi-marketing-primary { color: #001f3d; }
+
+/* Legal pages use fixed Tailwind colours. */
+:root[data-theme="dark"] .bg-white { background-color: var(--page); }
+:root[data-theme="dark"] .text-black { color: var(--text-strong); }
+:root[data-theme="dark"] .border-gray-200 { border-color: var(--line); }
+:root[data-theme="dark"] .text-gray-700,
+:root[data-theme="dark"] .text-gray-600 { color: var(--text); }
+:root[data-theme="dark"] .text-gray-500 { color: var(--text-muted); }

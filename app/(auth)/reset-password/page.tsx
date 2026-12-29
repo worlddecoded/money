@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { saveOfflineCredential } from "@/lib/offline/offline-credentials";
+import PasswordInput from "@/components/forms/PasswordInput";
+import { authErrorMessage, newPasswordError } from "@/lib/errors";
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
@@ -11,13 +13,22 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({ password: "", confirm: "" });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
-    if (password.length < 8) return setError("Password must be at least 8 characters.");
-    if (password !== confirmPassword) return setError("Passwords do not match.");
+    if (loading) return;
+
+    const next = {
+      password: newPasswordError(password),
+      confirm: !confirmPassword
+        ? "Please enter your password again."
+        : password !== confirmPassword ? "Passwords do not match." : "",
+    };
+    setFieldErrors(next);
+    if (next.password || next.confirm) return;
 
     setLoading(true);
 
@@ -33,7 +44,7 @@ export default function ResetPasswordPage() {
       const { data, error: updateError } = await supabase.auth.updateUser({ password });
 
       if (updateError) {
-        setError(updateError.message);
+        setError(authErrorMessage(updateError, "We couldn’t update your password. Please try again."));
         return;
       }
 
@@ -43,8 +54,8 @@ export default function ResetPasswordPage() {
       }
 
       setDone(true);
-    } catch {
-      setError("Could not update your password. Please try again.");
+    } catch (caught) {
+      setError(authErrorMessage(caught, "We couldn’t update your password. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -61,18 +72,13 @@ export default function ResetPasswordPage() {
           Password updated. <Link href="/app">Open NOCFI</Link>
         </p>
       ) : (
-        <form onSubmit={handleSubmit} className="nocfi-auth-form">
-          <div className="nocfi-field">
-            <label htmlFor="password">New password</label>
-            <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-              autoComplete="new-password" minLength={8} maxLength={72} required />
-          </div>
-
-          <div className="nocfi-field">
-            <label htmlFor="confirmPassword">Confirm password</label>
-            <input id="confirmPassword" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)}
-              autoComplete="new-password" minLength={8} maxLength={72} required />
-          </div>
+        <form onSubmit={handleSubmit} className="nocfi-auth-form" noValidate>
+          <PasswordInput id="password" label="New password" hint="Use 8 to 72 characters."
+            autoComplete="new-password" maxLength={72} value={password}
+            onChange={(e) => setPassword(e.target.value)} error={fieldErrors.password} />
+          <PasswordInput id="confirmPassword" label="Confirm password" autoComplete="new-password"
+            maxLength={72} value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)} error={fieldErrors.confirm} />
 
           {error && <p className="nocfi-auth-error" role="alert">{error}</p>}
 

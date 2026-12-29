@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Faq from "@/components/marketing/Faq";
 
 export default function HomePage() {
   return (
@@ -156,6 +157,8 @@ export default function HomePage() {
           </article>
         </div>
       </section>
+
+      <Faq />
 
       <section className="nocfi-final-cta">
         <h2>Make every naira count.</h2>

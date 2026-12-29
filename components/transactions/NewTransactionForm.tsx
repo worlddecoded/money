@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import TransactionForm from "./TransactionForm";
 import { useOfflineTransactions } from "@/hooks/useOfflineTransactions";
@@ -33,13 +33,8 @@ export default function NewTransactionForm({
   const [submitting, setSubmitting] = useState(false);
   const [type, setType] = useState<"income" | "expense">("expense");
 
-  const filteredCategories = useMemo(
-    () => categories.filter((category) => category.type === type),
-    [categories, type]
-  );
-
   async function handleSubmit(values: {
-    title?: string;
+    title: string;
     amount: number;
     type: "income" | "expense";
     category_id: string;
@@ -48,33 +43,22 @@ export default function NewTransactionForm({
     note: string;
   }) {
     setSubmitting(true);
-
     try {
-      const selectedCategory = categories.find(
-        (category) => category.value === values.category_id
-      );
-
       await create({
-        title: selectedCategory?.label || type,
+        title: values.title,
         amount: values.amount,
-        type,
+        type: values.type,
         category_id: values.category_id,
         account_id: values.account_id,
         transaction_date: values.date,
         note: values.note,
       });
-
-      router.push("/app/transactions");
-      router.refresh();
     } catch (error) {
-      alert(
-        error instanceof Error
-          ? error.message
-          : "Could not save transaction."
-      );
-    } finally {
       setSubmitting(false);
+      throw error;
     }
+    // Stays "submitting" while navigating, so a second tap cannot save twice.
+    router.push("/app/transactions?saved=1");
   }
 
   return (
@@ -100,10 +84,9 @@ export default function NewTransactionForm({
       </div>
 
       <TransactionForm
-        key={type}
-        categories={filteredCategories}
+        categories={categories}
         accounts={accounts}
-        initialValues={{ type }}
+        type={type}
         submitting={submitting}
         onSubmit={handleSubmit}
       />

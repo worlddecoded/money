@@ -1,129 +1,63 @@
+"use client";
 
-import { redirect } from "next/navigation";
+import { useActionState, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import DisconnectGoogleButton from "@/components/layout/DisconnectGoogleButton";
 import LogoutButton from "@/components/auth/LogoutButton";
-import { createClient } from "@/lib/supabase/server";
-import { supabaseAdmin } from "@/lib/supabase/admin";
 import PageHeader from "@/components/layout/PageHeader";
 import Card from "@/components/ui/Card";
+import ThemeToggle from "@/components/theme/ThemeToggle";
+import InstallNocfi from "@/components/pwa/InstallNocfi";
+import { useDeviceSession } from "@/hooks/useDeviceSession";
+import { saveFullName, type NameState } from "./actions";
 
-export const dynamic = "force-dynamic";
+type Account = {
+  email: string | null;
+  createdAt: string;
+  fullName: string;
+  currency: string;
+  googleConnected: boolean;
+  googleEmail: string | null;
+};
 
-async function saveFullName(formData: FormData) {
-  "use server";
+export default function SettingsPage() {
+  const { userId, email } = useDeviceSession();
+  const [account, setAccount] = useState<Account | null>(null);
+  const [stale, setStale] = useState(false);
+  const [nameInput, setNameInput] = useState("");
+  const [nameState, saveName, saving] = useActionState<NameState, FormData>(saveFullName, {});
 
-  const fullName = String(formData.get("full_name") ?? "").trim();
+  const load = useCallback(async () => {
+    if (!userId) return;
+    const key = `nocfi_account:${userId}`;
+    try {
+      const response = await fetch("/api/account", { cache: "no-store" });
+      const body = await response.json();
+      if (!response.ok || !body.success) throw new Error();
+      setAccount(body.data);
+      setStale(false);
+      localStorage.setItem(key, JSON.stringify(body.data));
+    } catch {
+      // Offline: show the details last seen on this device.
+      setStale(true);
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved) setAccount(JSON.parse(saved));
+      } catch {
+        // Nothing saved yet.
+      }
+    }
+  }, [userId]);
 
-  if (fullName.length < 2 || fullName.length > 100) {
-    redirect("/app/settings?profile_error=invalid_name");
-  }
+  useEffect(() => {
+    queueMicrotask(load);
+  }, [load]);
 
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    redirect("/login");
-  }
-
-  // Check whether the user has already saved a name.
-  const { data: existingProfile, error: lookupError } =
-    await supabaseAdmin
-      .from("profiles")
-      .select("full_name")
-      .eq("id", user.id)
-      .maybeSingle();
-
-  if (lookupError) {
-    console.error("Profile lookup failed:", lookupError);
-    redirect("/app/settings?profile_error=save_failed");
-  }
-
-  if (existingProfile?.full_name?.trim()) {
-    redirect("/app/settings?profile_error=name_already_set");
-  }
-
-  // Use the verified user's ID; never accept a user ID from the form.
-  const { error: saveError } = await supabaseAdmin
-    .from("profiles")
-    .upsert(
-      {
-        id: user.id,
-        full_name: fullName,
-      },
-      { onConflict: "id" }
-    );
-
-  if (saveError) {
-    console.error("Saving profile name failed:", {
-      message: saveError.message,
-      code: saveError.code,
-      details: saveError.details,
-      hint: saveError.hint,
-    });
-
-    redirect("/app/settings?profile_error=save_failed");
-  }
-
-  redirect("/app/settings?profile_saved=1");
-}
-
-export default async function SettingsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    profile_saved?: string;
-    profile_error?: string;
-  }>;
-}) {
-  const params = await searchParams;
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/login");
-
-  const { data: profile, error: profileError } = await supabase
-    .from("profiles")
-    .select("full_name, currency")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (profileError) {
-    console.error("Settings profile error:", profileError);
-    throw new Error("Unable to load account settings.");
-  }
-
-  const { data: googleConnection, error: googleError } =
-    await supabaseAdmin
-      .from("google_connections")
-      .select("is_connected, spreadsheet_id, google_email")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-  if (googleError) {
-    console.error("Settings Google connection lookup failed:", googleError);
-  }
-
-  const googleConnected =
-    googleConnection?.is_connected === true &&
-    Boolean(googleConnection?.spreadsheet_id);
-
-  const fullName = profile?.full_name?.trim() || "";
-
-  const accountCreated = user.created_at
-    ? new Date(user.created_at).toLocaleDateString("en-NG", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
+  const googleConnected = account?.googleConnected === true;
+  const fullName = account?.fullName || nameState.saved || "";
+  const accountCreated = account?.createdAt
+    ? new Date(account.createdAt).toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric" })
     : "Not available";
 
   return (
@@ -133,21 +67,12 @@ export default async function SettingsPage({
         description="Manage your NOCFI account, backups and preferences."
       />
 
-      {params.profile_saved === "1" && (
-        <p className="nocfi-settings-message success">
-          Your full name has been saved.
+      {stale && (
+        <p className="nocfi-settings-message error" role="status">
+          Account details couldn’t be refreshed. Your records and appearance settings still work.
         </p>
       )}
-
-      {params.profile_error && (
-        <p className="nocfi-settings-message error">
-          {params.profile_error === "invalid_name"
-            ? "Enter a name between 2 and 100 characters."
-            : params.profile_error === "name_already_set"
-              ? "Your full name has already been saved and cannot be changed here."
-              : "We could not save your name. Please try again."}
-        </p>
-      )}
+      {nameState.saved && <p className="nocfi-settings-message success" role="status">Your full name has been saved.</p>}
 
       {/* Google integration */}
       <Card title="Cloud backup">
@@ -168,7 +93,7 @@ export default async function SettingsPage({
             <span>
               {googleConnected
                 ? `Connected as ${
-                    googleConnection?.google_email || "your Google account"
+                    account?.googleEmail || "your Google account"
                   }.`
                 : "Connect Google to back up and sync your finance records."}
             </span>
@@ -190,7 +115,7 @@ export default async function SettingsPage({
 
         <div className="nocfi-settings-actions">
           {googleConnected ? (
-            <DisconnectGoogleButton />
+            <DisconnectGoogleButton onDone={load} />
           ) : (
             <a href="/api/google/connect" className="nocfi-button primary md">
               Connect Google
@@ -249,35 +174,28 @@ export default async function SettingsPage({
             <span className="nocfi-muted">Full name</span>
             {fullName ? (
               <strong>{fullName}</strong>
-            ) : (
-              <form action={saveFullName} className="nocfi-settings-name-form">
-                <label htmlFor="full_name">
-                  Enter your full name
-                </label>
-                <input
-                  id="full_name"
-                  name="full_name"
-                  type="text"
-                  placeholder="Your full name"
-                  minLength={2}
-                  maxLength={100}
-                  autoComplete="name"
-                  required
-                />
-                <button type="submit" className="nocfi-button primary md">
-                  Save full name
+            ) : account ? (
+              <form action={saveName} className="nocfi-settings-name-form">
+                <label htmlFor="full_name">Enter your full name</label>
+                <input id="full_name" name="full_name" type="text" placeholder="Your full name"
+                  minLength={2} maxLength={100} autoComplete="name" required
+                  value={nameInput} onChange={(e) => setNameInput(e.target.value)} />
+                {nameState.error && <small className="nocfi-field-error" role="alert">{nameState.error}</small>}
+                <button type="submit" className="nocfi-button primary md" disabled={saving}>
+                  {saving ? "Saving…" : "Save full name"}
                 </button>
                 <small>
-                  You can enter your name once. It cannot be changed from
-                  Settings after it has been saved.
+                  You can enter your name once. It cannot be changed from Settings after it has been saved.
                 </small>
               </form>
+            ) : (
+              <strong>Not available</strong>
             )}
           </div>
 
           <div>
             <span className="nocfi-muted">Email address</span>
-            <strong>{user.email || "Not available"}</strong>
+            <strong>{account?.email || email || "Not available"}</strong>
           </div>
 
           <div>
@@ -292,9 +210,17 @@ export default async function SettingsPage({
         <div className="nocfi-settings-list">
           <div>
             <span className="nocfi-muted">Default currency</span>
-            <strong>{profile?.currency || "NGN"}</strong>
+            <strong>{account?.currency || "NGN"}</strong>
           </div>
         </div>
+      </Card>
+
+      <Card title="Appearance" description="System follows your device setting.">
+        <ThemeToggle />
+      </Card>
+
+      <Card title="Install NOCFI">
+        <InstallNocfi />
       </Card>
 
       {/* Other app management */}
@@ -335,7 +261,7 @@ export default async function SettingsPage({
           <div>
             <strong>Account authentication</strong>
             <p>
-              Your online account is protected by NOCFIbase Authentication.
+              Your account sign-in is handled by Supabase Authentication.
             </p>
           </div>
 

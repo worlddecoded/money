@@ -37,7 +37,7 @@ export default async function LoginPage({ searchParams }: Props) {
       <LoginForm />
 
       <p className="nocfi-auth-switch">
-        Don't have an account?{" "}
+        Don’t have an account?{" "}
         <Link href="/signup">Create one</Link>
       </p>
     </section>

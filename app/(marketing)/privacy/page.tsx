@@ -140,7 +140,7 @@ export default function PrivacyPolicyPage() {
             </h2>
 
             <p>
-              If you choose to connect Google Sheets, NOCFI uses Google's
+              If you choose to connect Google Sheets, NOCFI uses Google’s
               authorisation process to obtain permission for the Google
               functionality required by the backup and synchronisation
               feature.
@@ -186,7 +186,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <p className="mt-2">
-              Your use of Google services is also subject to Google's
+              Your use of Google services is also subject to Google’s
               applicable terms and privacy policies.
             </p>
           </section>
@@ -200,7 +200,7 @@ export default function PrivacyPolicyPage() {
 
             <ul className="mt-3 list-disc space-y-2 pl-5">
               <li>Create, authenticate and manage user accounts.</li>
-              <li>Provide NOCFI's finance tracking features.</li>
+              <li>Provide NOCFI’s finance tracking features.</li>
               <li>Save and synchronise records when you use cloud backup.</li>
               <li>Manage subscriptions and verify payments.</li>
               <li>Maintain security and prevent misuse of the service.</li>
@@ -436,7 +436,7 @@ export default function PrivacyPolicyPage() {
 
           <section>
             <h2 className="mb-2 text-lg font-semibold text-black">
-              13. Children's Privacy
+              13. Children’s Privacy
             </h2>
 
             <p>

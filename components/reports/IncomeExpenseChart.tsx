@@ -35,7 +35,7 @@ export default function IncomeExpenseChart({ data }: Props) {
               <Bar
                 dataKey="income"
                 name="Income"
-                fill="#001F3D"
+                fill="var(--chart-1)"
                 radius={[5, 5, 0, 0]}
               />
               <Bar

@@ -1,16 +1,74 @@
-import {NextRequest,NextResponse} from "next/server";
-import {z} from "zod";
-import {getAuthenticatedUser} from "@/lib/auth";
-import {getUserSheetsClient} from "@/lib/google/get-user-sheets-client";
-import {supabaseAdmin} from "@/lib/supabase/admin";
-export const dynamic="force-dynamic";
-const SHEETS={transaction:{title:"Transactions",headers:["Transaction ID","Type","Amount","Account ID","Category ID","Description","Date","Note","Created At","Updated At","Deleted At"],fields:["id","type","amount","account_id","category_id","title","transaction_date","note","created_at","updated_at","deleted_at"]},account:{title:"Accounts",headers:["Account ID","Name","Type","Opening Balance","Currency","Created At","Updated At","Deleted At"],fields:["id","name","type","opening_balance","currency","created_at","updated_at","deleted_at"]},category:{title:"Categories",headers:["Category ID","Name","Type","Icon","Color","Is Default","Created At","Updated At","Deleted At"],fields:["id","name","type","icon","color","is_default","created_at","updated_at","deleted_at"]},budget:{title:"Budgets",headers:["Budget ID","Name","Category ID","Amount","Period","Start Date","End Date","Created At","Updated At","Deleted At"],fields:["id","name","category_id","amount","period","start_date","end_date","created_at","updated_at","deleted_at"]},goal:{title:"Goals",headers:["Goal ID","Name","Target Amount","Saved Amount","Target Date","Created At","Updated At","Deleted At"],fields:["id","name","target_amount","saved_amount","target_date","created_at","updated_at","deleted_at"]}} as const;
-type Kind=keyof typeof SHEETS;
-const cell=z.union([z.string().max(50000),z.number().finite(),z.boolean(),z.null()]);
-const changeSchema=z.object({id:z.string().uuid(),operation:z.enum(["upsert","delete"])}).catchall(cell);
-const bodySchema=z.object({changes:z.record(z.string(),z.array(changeSchema).max(10000)).refine(v=>Object.keys(v).every(k=>k in SHEETS),"Unknown data type")});
-async function ensureTabs(sheets:any,spreadsheetId:string){const meta=await sheets.spreadsheets.get({spreadsheetId});const titles=new Set((meta.data.sheets||[]).map((s:any)=>s.properties?.title));const requests:any[]=[];for(const cfg of Object.values(SHEETS))if(!titles.has(cfg.title))requests.push({addSheet:{properties:{title:cfg.title}}});if(requests.length)await sheets.spreadsheets.batchUpdate({spreadsheetId,requestBody:{requests}});for(const cfg of Object.values(SHEETS))await sheets.spreadsheets.values.update({spreadsheetId,range:`'${cfg.title}'!A1:${String.fromCharCode(64+cfg.headers.length)}1`,valueInputOption:"RAW",requestBody:{values:[cfg.headers]}});}
-function rowFor(kind:Kind,item:Record<string,unknown>){return SHEETS[kind].fields.map(field=>item[field]??"");}
-function parseRows(kind:Kind,values:string[][]){return values.slice(1).filter(r=>r[0]).map(r=>Object.fromEntries(SHEETS[kind].fields.map((field,i)=>[field,r[i]??""]))).map((o:any)=>({...o,amount:o.amount===""?0:Number(o.amount),opening_balance:o.opening_balance===""?0:Number(o.opening_balance),target_amount:o.target_amount===""?0:Number(o.target_amount),saved_amount:o.saved_amount===""?0:Number(o.saved_amount),is_default:o.is_default===true||o.is_default==="TRUE",user_id:undefined}));}
-export async function GET(){try{const user=await getAuthenticatedUser();if(!user)return NextResponse.json({success:false,error:"Unauthorized"},{status:401});const {sheets,spreadsheetId}=await getUserSheetsClient(user.id);await ensureTabs(sheets,spreadsheetId);const data:Record<string,unknown[]>={};for(const kind of Object.keys(SHEETS) as Kind[]){const cfg=SHEETS[kind];const result=await sheets.spreadsheets.values.get({spreadsheetId,range:`'${cfg.title}'!A1:${String.fromCharCode(64+cfg.headers.length)}`});data[kind]=parseRows(kind,(result.data.values||[]) as string[][]).map(row=>({...row,user_id:user.id}));}return NextResponse.json({success:true,data});}catch(e){const message=e instanceof Error?e.message:"Google Sheets read failed";return NextResponse.json({success:false,error:message},{status:500});}}
-export async function POST(request:NextRequest){try{const user=await getAuthenticatedUser();if(!user)return NextResponse.json({success:false,error:"Unauthorized"},{status:401});const parsed=bodySchema.safeParse(await request.json());if(!parsed.success)return NextResponse.json({success:false,error:"Invalid sync payload",details:parsed.error.flatten()},{status:400});const {sheets,spreadsheetId}=await getUserSheetsClient(user.id);await ensureTabs(sheets,spreadsheetId);let count=0;for(const [rawKind,items] of Object.entries(parsed.data.changes)){const kind=rawKind as Kind;const cfg=SHEETS[kind];if(!cfg)continue;const existing=await sheets.spreadsheets.values.get({spreadsheetId,range:`'${cfg.title}'!A1:${String.fromCharCode(64+cfg.headers.length)}`});const values=(existing.data.values||[]) as string[][];const rowById=new Map<string,number>();values.slice(1).forEach((row,index)=>{if(row[0])rowById.set(String(row[0]),index+2);});for(const item of items){const row=rowFor(kind,item as Record<string,unknown>);const rowNumber=rowById.get(item.id);if(rowNumber)await sheets.spreadsheets.values.update({spreadsheetId,range:`'${cfg.title}'!A${rowNumber}:${String.fromCharCode(64+cfg.headers.length)}${rowNumber}`,valueInputOption:"RAW",requestBody:{values:[row]}});else await sheets.spreadsheets.values.append({spreadsheetId,range:`'${cfg.title}'!A:${String.fromCharCode(64+cfg.headers.length)}`,valueInputOption:"RAW",insertDataOption:"INSERT_ROWS",requestBody:{values:[row]}});count++;}}const syncedAt=new Date().toISOString();await supabaseAdmin.from("google_connections").update({last_synced_at:syncedAt}).eq("user_id",user.id);return NextResponse.json({success:true,data:{count,syncedAt}});}catch(e){console.error("Google Sheets sync failed",e);return NextResponse.json({success:false,error:e instanceof Error?e.message:"Google Sheets sync failed"},{status:500});}}
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { getAuthenticatedUser } from "@/lib/auth";
+import { getUserSheetsClient } from "@/lib/google/get-user-sheets-client";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { SHEETS, ensureTabs, readAll, writeChanges } from "@/lib/google/sync";
+import { googleErrorMessage } from "@/lib/google/messages";
+
+export const dynamic = "force-dynamic";
+
+const cell = z.union([z.string().max(50000), z.number().finite(), z.boolean(), z.null()]);
+const changeSchema = z.object({ id: z.string().uuid(), operation: z.enum(["upsert", "delete"]) }).catchall(cell);
+const bodySchema = z.object({
+  changes: z
+    .record(z.string(), z.array(changeSchema).max(10000))
+    .refine((v) => Object.keys(v).every((k) => k in SHEETS), "Unknown data type"),
+});
+
+const fail = (error: string, status: number) => NextResponse.json({ success: false, error }, { status });
+
+function failure(error: unknown) {
+  console.error("Google Sheets sync failed:", error);
+  const e = error as { message?: string; status?: number; code?: number };
+  const status = Number(e?.status ?? e?.code);
+  const message = e?.message ?? "";
+
+  if (/invalid_grant|authorization expired/i.test(message) || status === 401) {
+    return fail("Your Google authorisation has expired. Reconnect your Google account.", 409);
+  }
+  if (/Connect Google Sheets/.test(message)) return fail("Connect your Google account to back up your records.", 409);
+  if (status === 403 || status === 404) return fail(googleErrorMessage("google_recovery_required"), 409);
+  if (status === 429) return fail("Google is busy right now. Your changes are saved here and will sync later.", 429);
+  return fail("Google Sheets couldn’t be reached. Your changes are saved on this device.", 503);
+}
+
+export async function GET() {
+  try {
+    const user = await getAuthenticatedUser();
+    if (!user) return fail("Please sign in again to sync.", 401);
+
+    const { sheets, spreadsheetId } = await getUserSheetsClient(user.id);
+    await ensureTabs(sheets, spreadsheetId);
+    const all = await readAll(sheets, spreadsheetId);
+    const data = Object.fromEntries(
+      Object.entries(all).map(([kind, rows]) => [kind, rows.map((row) => ({ ...row, user_id: user.id }))])
+    );
+    return NextResponse.json({ success: true, data }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const user = await getAuthenticatedUser();
+    if (!user) return fail("Please sign in again to sync.", 401);
+
+    const parsed = bodySchema.safeParse(await request.json().catch(() => null));
+    if (!parsed.success) {
+      console.error("Invalid sync payload:", parsed.error.issues.slice(0, 5));
+      return fail("Some changes couldn’t be read, so they were not backed up.", 400);
+    }
+
+    const { sheets, spreadsheetId } = await getUserSheetsClient(user.id);
+    await ensureTabs(sheets, spreadsheetId);
+    const { count, skipped } = await writeChanges(sheets, spreadsheetId, parsed.data.changes);
+
+    const syncedAt = new Date().toISOString();
+    await supabaseAdmin.from("google_connections").update({ last_synced_at: syncedAt }).eq("user_id", user.id);
+    return NextResponse.json({ success: true, data: { count, skipped, syncedAt } });
+  } catch (error) {
+    return failure(error);
+  }
+}

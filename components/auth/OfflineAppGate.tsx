@@ -3,83 +3,100 @@
 import { useEffect, useState } from "react";
 import AppShell from "@/components/layout/AppShell";
 import { createClient } from "@/lib/supabase/client";
-import {
-  getOfflineDeviceSession,
-  saveOfflineDeviceSession,
-} from "@/lib/offline/device-session";
+import { getOfflineDeviceSession, saveOfflineDeviceSession } from "@/lib/offline/device-session";
+import { cacheSetup, getCachedSetup } from "@/lib/setup/status";
 
-export default function OfflineAppGate({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const [userId, setUserId] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+type State = { view: "loading" | "signed-out" | "finish-setup" } | { view: "ready"; userId: string };
+
+/**
+ * Guards /app. A device that has already seen "setup complete" opens immediately
+ * with no network request, so offline start-up never depends on Supabase or Google.
+ */
+export default function OfflineAppGate({ children }: { children: React.ReactNode }) {
+  const [state, setState] = useState<State>({ view: "loading" });
 
   useEffect(() => {
     let active = true;
+    const show = (next: State) => active && setState(next);
 
     async function initialize() {
-      // Restore the previous device session immediately.
-      const localSession = getOfflineDeviceSession();
+      let session = getOfflineDeviceSession();
 
-      if (localSession && active) {
-        setUserId(localSession.userId);
-        setReady(true);
-      }
-
-      // Refresh the local session when Supabase is available.
-      if (navigator.onLine) {
+      if (!session && navigator.onLine) {
         try {
-          const supabase = createClient();
-
-          const {
-            data: { session },
-          } = await supabase.auth.getSession();
-
-          if (session?.user && active) {
-            saveOfflineDeviceSession(
-              session.user.id,
-              session.user.email ?? null
-            );
-
-            setUserId(session.user.id);
-            setReady(true);
+          const { data } = await createClient().auth.getSession();
+          if (data.session?.user) {
+            saveOfflineDeviceSession(data.session.user.id, data.session.user.email ?? null);
+            session = getOfflineDeviceSession();
           }
         } catch (error) {
-          console.error("Online session check failed:", error);
+          console.warn("Online session check failed:", error);
         }
       }
 
-      if (active) setReady(true);
+      if (!session) {
+        if (navigator.onLine) window.location.replace("/login");
+        else show({ view: "signed-out" });
+        return;
+      }
+
+      const { userId } = session;
+      const cached = getCachedSetup(userId);
+
+      if (cached === "complete") return show({ view: "ready", userId });
+
+      // Unknown (signed in before setup existed) is allowed through when we can't check.
+      const fallback = () => show(cached === "incomplete" ? { view: "finish-setup" } : { view: "ready", userId });
+      if (!navigator.onLine) return fallback();
+
+      try {
+        const response = await fetch("/api/setup/status", {
+          cache: "no-store",
+          signal: AbortSignal.timeout(6000),
+        });
+        if (response.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+        const body = await response.json();
+        if (!response.ok || !body.success) throw new Error(body.error);
+
+        cacheSetup(body.data.userId, body.data.completed);
+        if (body.data.completed) show({ view: "ready", userId: body.data.userId });
+        else window.location.replace("/setup");
+      } catch (error) {
+        console.warn("Setup status unavailable:", error);
+        fallback();
+      }
     }
 
     void initialize();
-
     return () => {
       active = false;
     };
   }, []);
 
-  if (!ready) {
-    return <main className="p-6">Opening NOCFI...</main>;
-  }
+  if (state.view === "ready") return <AppShell userId={state.userId}>{children}</AppShell>;
 
-  if (!userId) {
+  if (state.view === "loading") {
     return (
-      <main className="flex min-h-screen items-center justify-center p-6">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold">NOCFI</h1>
-          <p className="mt-3">
-            Sign in online once to enable offline access on this device.
-          </p>
-          <a href="/login" className="mt-4 inline-block underline">
-            Sign in
-          </a>
-        </div>
+      <main className="nocfi-gate" role="status">
+        <p>Opening NOCFI…</p>
       </main>
     );
   }
 
-  return <AppShell userId={userId}>{children}</AppShell>;
+  return (
+    <main className="nocfi-gate">
+      <h1>NOCFI</h1>
+      <p>
+        {state.view === "signed-out"
+          ? "Sign in online once to enable offline access on this device."
+          : "Your setup isn’t finished yet. Connect to the internet to complete it."}
+      </p>
+      <a href={state.view === "signed-out" ? "/login" : "/setup"}>
+        {state.view === "signed-out" ? "Sign in" : "Continue setup"}
+      </a>
+    </main>
+  );
 }

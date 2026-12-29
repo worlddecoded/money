@@ -133,7 +133,6 @@ export default function DashboardPage() {
       userId={dashboard.userId}
       userName={dashboard.userName}
       currency={dashboard.currency}
-      openingBalance={0}
     />
   );
 }

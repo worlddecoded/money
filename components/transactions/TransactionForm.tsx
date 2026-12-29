@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Select from "../ui/Select";
 import type { TransactionFormValues } from "./types";
+import { today } from "@/lib/errors";
 
 type Option = {
   label: string;
@@ -17,6 +18,8 @@ type Props = {
   accounts: Option[];
   initialValues?: Partial<TransactionFormValues>;
   submitting?: boolean;
+  type?: "income" | "expense";
+  submitLabel?: string;
   onSubmit: (values: TransactionFormValues) => void | Promise<void>;
 };
 
@@ -25,6 +28,8 @@ export default function TransactionForm({
   accounts,
   initialValues,
   submitting = false,
+  type: typeProp,
+  submitLabel = "Save transaction",
   onSubmit,
 }: Props) {
   const [values, setValues] = useState<TransactionFormValues>({
@@ -33,56 +38,60 @@ export default function TransactionForm({
     type: initialValues?.type ?? "expense",
     category_id: initialValues?.category_id ?? "",
     account_id: initialValues?.account_id ?? "",
-    date: initialValues?.date ?? new Date().toISOString().slice(0, 10),
+    date: initialValues?.date ?? today(),
     note: initialValues?.note ?? "",
   });
 
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({ amount: "", category: "", account: "", date: "" });
+  const busy = useRef(false);
 
-  const filteredCategories = categories.filter(
-    (category) => !category.type || category.type === values.type
-  );
+  // The parent's Expense/Income switch changes the type without clearing what was typed.
+  const type = typeProp ?? values.type;
+  const filteredCategories = categories.filter((category) => !category.type || category.type === type);
+  const categoryId = filteredCategories.some((c) => c.value === values.category_id) ? values.category_id : "";
 
-  function update<K extends keyof TransactionFormValues>(
-    key: K,
-    value: TransactionFormValues[K]
-  ) {
+  function update<K extends keyof TransactionFormValues>(key: K, value: TransactionFormValues[K]) {
     setValues((previous) => ({ ...previous, [key]: value }));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy.current) return;
     setError("");
 
-    if (!Number.isFinite(values.amount) || values.amount <= 0) {
-      setError("Enter an amount greater than zero.");
-      return;
-    }
+    const next = {
+      amount: !values.amount ? "This field is required." : values.amount < 0 || !Number.isFinite(values.amount) ? "Enter an amount greater than zero." : values.amount > 999999999999 ? "That amount is too large." : "",
+      category: categoryId ? "" : "Choose a category.",
+      account: accounts.some((a) => a.value === values.account_id) ? "" : "Choose an account.",
+      date: values.date ? "" : "Please choose a date.",
+    };
+    setFieldErrors(next);
+    if (next.amount || next.category || next.account || next.date) return;
 
-    if (!values.category_id || !values.account_id) {
-      setError("Choose a category and an account.");
-      return;
-    }
-
+    busy.current = true;
     try {
-      const selectedCategory = filteredCategories.find(
-        (category) => category.value === values.category_id
-      );
-
       await onSubmit({
         ...values,
-        title: selectedCategory?.label ?? values.type,
+        type,
+        category_id: categoryId,
+        title: filteredCategories.find((c) => c.value === categoryId)?.label ?? type,
         amount: Number(values.amount),
       });
-    } catch {
-      setError("Could not save the transaction. Please try again.");
+    } catch (caught) {
+      console.error("Saving transaction failed:", caught);
+      setError("We couldn’t save the transaction. Please try again.");
+    } finally {
+      busy.current = false;
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="nocfi-transaction-form">
+    <form onSubmit={handleSubmit} className="nocfi-transaction-form" noValidate>
       <Input
         label="Amount (₦)"
+        name="amount"
+        error={fieldErrors.amount}
         type="number"
         min="0.01"
         max="999999999999"
@@ -95,7 +104,9 @@ export default function TransactionForm({
 
       <Select
         label="Category"
-        value={values.category_id}
+        name="category"
+        error={fieldErrors.category}
+        value={categoryId}
         onChange={(event) => update("category_id", event.target.value)}
         options={[
           { label: "Choose category", value: "" },
@@ -106,6 +117,8 @@ export default function TransactionForm({
 
       <Select
         label="Account"
+        name="account"
+        error={fieldErrors.account}
         value={values.account_id}
         onChange={(event) => update("account_id", event.target.value)}
         options={[
@@ -117,6 +130,8 @@ export default function TransactionForm({
 
       <Input
         label="Date"
+        name="date"
+        error={fieldErrors.date}
         type="date"
         min="1900-01-01"
         max="2100-12-31"
@@ -145,7 +160,7 @@ export default function TransactionForm({
       )}
 
       <Button type="submit" loading={submitting} className="w-full">
-        Save transaction
+        {submitLabel}
       </Button>
     </form>
   );

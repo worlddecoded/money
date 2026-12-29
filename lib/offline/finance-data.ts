@@ -5,6 +5,8 @@ import type {
   FinanceBudget,
   FinanceGoal,
 } from "@/types/finance";
+import { LOCAL_CHANGE, emit } from "./events";
+import { hasPulled, synchronizeTransactions } from "./sync-engine";
 
 type FinanceEntity =
   | FinanceAccount
@@ -69,6 +71,7 @@ export async function saveLocal<T extends FinanceEntity>(
     }
   );
 
+  emit(LOCAL_CHANGE);
   return record as T;
 }
 
@@ -108,90 +111,66 @@ export async function removeLocal(
       });
     }
   );
+
+  emit(LOCAL_CHANGE);
+}
+
+/** The same default category gets the same ID on every device, so devices merge instead of duplicating. */
+async function stableId(text: string) {
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  hash[6] = (hash[6] & 0x0f) | 0x40;
+  hash[8] = (hash[8] & 0x3f) | 0x80;
+  const hex = [...hash.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 export async function seedDefaultCategories(userId: string) {
   if (!userId) return;
 
-  const defaults = [
-    ...[
-      "Food",
-      "Transport",
-      "Housing",
-      "Shopping",
-      "Health",
-      "Utilities",
-      "Education",
-      "Entertainment",
-      "Other",
-    ].map((name) => ({
-      name,
-      type: "expense" as const,
-    })),
+  // On a new device, try to download existing categories before adding defaults.
+  if (navigator.onLine && !hasPulled(userId)) {
+    await Promise.race([
+      synchronizeTransactions(userId).catch(() => undefined),
+      new Promise((resolve) => setTimeout(resolve, 6000)),
+    ]);
+  }
 
-    ...[
-      "Salary",
-      "Business",
-      "Investment",
-      "Gift",
-      "Other income",
-    ].map((name) => ({
-      name,
-      type: "income" as const,
-    })),
-  ];
+  const names = {
+    expense: ["Food", "Transport", "Housing", "Shopping", "Health", "Utilities", "Education", "Entertainment", "Other"],
+    income: ["Salary", "Business", "Investment", "Gift", "Other income"],
+  };
 
-  await nocfiDB.transaction(
-    "rw",
-    nocfiDB.categories,
-    nocfiDB.syncQueue,
-    async () => {
-      const existing = await nocfiDB.categories
-        .where("user_id")
-        .equals(userId)
-        .toArray();
-
-      const existingKeys = new Set(
-        existing
-          .filter((category) => !category.deleted_at)
-          .map(
-            (category) =>
-              `${category.type}:${category.name.trim().toLowerCase()}`
-          )
-      );
-
-      const now = new Date().toISOString();
-
-      for (const category of defaults) {
-        const key = `${category.type}:${category.name.toLowerCase()}`;
-
-        if (existingKeys.has(key)) continue;
-
-        const id = crypto.randomUUID();
-
-        await nocfiDB.categories.put({
-          id,
-          user_id: userId,
-          name: category.name,
-          type: category.type,
-          icon: null,
-          color: null,
-          is_default: true,
-          created_at: now,
-          updated_at: now,
-          deleted_at: null,
-        });
-
-        await nocfiDB.syncQueue.put({
-          id,
-          user_id: userId,
-          entity: "category",
-          operation: "upsert",
-          created_at: Date.now(),
-        });
-
-        existingKeys.add(key);
-      }
-    }
+  const defaults = await Promise.all(
+    (["expense", "income"] as const).flatMap((type) =>
+      names[type].map(async (name) => ({
+        name,
+        type,
+        id: await stableId(`${userId}:${type}:${name.toLowerCase()}`),
+      }))
+    )
   );
+
+  let added = 0;
+
+  await nocfiDB.transaction("rw", nocfiDB.categories, nocfiDB.syncQueue, async () => {
+    const existing = await nocfiDB.categories.where("user_id").equals(userId).toArray();
+    // Deleted ones count too, so a removed default does not come back.
+    const ids = new Set(existing.map((c) => c.id));
+    const keys = new Set(existing.map((c) => `${c.type}:${c.name.trim().toLowerCase()}`));
+    // Oldest possible timestamp: anything already in the spreadsheet wins over a seeded default.
+    const seededAt = new Date(0).toISOString();
+
+    for (const { id, name, type } of defaults) {
+      if (ids.has(id) || keys.has(`${type}:${name.toLowerCase()}`)) continue;
+
+      await nocfiDB.categories.put({
+        id, user_id: userId, name, type, icon: null, color: null, is_default: true,
+        created_at: seededAt, updated_at: seededAt, deleted_at: null,
+      });
+      await nocfiDB.syncQueue.put({ id, user_id: userId, entity: "category", operation: "upsert", created_at: Date.now() });
+      added++;
+    }
+  });
+
+  if (added) emit(LOCAL_CHANGE);
 }

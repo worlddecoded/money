@@ -1,6 +1,7 @@
 
 import { nocfiDB } from "./database";
 import { getDeviceId } from "./device";
+import { LOCAL_CHANGE, emit } from "./events";
 import type {
   OfflineTransaction,
   TransactionType,
@@ -71,6 +72,7 @@ export async function saveOfflineTransaction(
     }
   );
 
+  emit(LOCAL_CHANGE);
   return transaction;
 }
 
@@ -168,6 +170,7 @@ export async function updateOfflineTransaction(
     }
   );
 
+  emit(LOCAL_CHANGE);
   return updated;
 }
 
@@ -207,4 +210,6 @@ export async function deleteOfflineTransaction(
       });
     }
   );
+
+  emit(LOCAL_CHANGE);
 }

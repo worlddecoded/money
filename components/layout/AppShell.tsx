@@ -1,4 +1,3 @@
-import LogoutButton from "@/components/auth/LogoutButton";
 import type { ReactNode } from "react";
 import BottomNav from "./BottomNav";
 import SyncRuntime from "./SyncRuntime";

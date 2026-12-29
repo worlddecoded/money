@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Button from "../ui/Button";
+import { OFFLINE_MESSAGE, isNetworkError } from "@/lib/errors";
 
 type Props = {
   disabled?: boolean;
@@ -13,6 +14,7 @@ export default function SubscribeButton({ disabled = false }: Props) {
 
 
   async function startPayment() {
+    if (loading) return;
     setLoading(true);
     setError("");
 
@@ -24,21 +26,23 @@ export default function SubscribeButton({ disabled = false }: Props) {
         },
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
-        throw new Error(result.error || "Unable to start payment.");
+      if (response.status === 401) {
+        setError("Please sign in again to subscribe.");
+        setLoading(false);
+        return;
       }
 
-      if (!result.data?.checkout_url) {
-        throw new Error("Payment checkout URL was not returned.");
+      if (!response.ok || !result.data?.checkout_url) {
+        setError("We couldn’t start your payment. Please try again.");
+        setLoading(false);
+        return;
       }
 
       window.location.assign(result.data.checkout_url);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Payment initialization failed."
-      );
+      setError(isNetworkError(err) ? OFFLINE_MESSAGE : "We couldn’t start your payment. Please try again.");
       setLoading(false);
     }
   }
@@ -55,7 +59,7 @@ export default function SubscribeButton({ disabled = false }: Props) {
         {loading ? "Preparing payment..." : "Subscribe for ₦750"}
       </Button>
 
-      {error && <p className="nocfi-error">{error}</p>}
+      {error && <p className="nocfi-error" role="alert">{error}</p>}
     </div>
   );
 }

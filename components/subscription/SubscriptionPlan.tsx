@@ -42,7 +42,7 @@ export default function SubscriptionPlan({
         </Badge>
 
         <p className="nocfi-plan-description">
-          Access to NOCFI's personal finance management features.
+          Access to NOCFI’s personal finance management features.
         </p>
 
         <div className="nocfi-plan-features">

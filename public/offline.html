@@ -4,24 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#001f3d">
+  <script>(function(){var c;try{c=localStorage.getItem("nocfi_theme")}catch(e){}var d=c==="dark"||(c!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")})();</script>
   <title>NOCFI is offline</title>
   <style>
-    :root{color-scheme:light;--navy:#001f3d;--orange:#ed985f}
+    :root{color-scheme:light;--navy:#001f3d;--page:#f4f6f8;--card:#fff;--text:#17212b;--muted:#596574;--head:#001f3d;--line:#e5e9ef}
+    :root[data-theme="dark"]{color-scheme:dark;--page:#06111f;--card:#0e1d30;--text:#d8e3ef;--muted:#97a9bd;--head:#eef4fb;--line:#21374f}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f6f8;color:#17212b;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    main{width:min(100%,420px);padding:32px 26px;background:#fff;border:1px solid #e5e9ef;border-radius:22px;text-align:center;box-shadow:0 18px 50px rgba(0,31,61,.08)}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--page);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{width:min(100%,420px);padding:32px 26px;background:var(--card);border:1px solid var(--line);border-radius:22px;text-align:center;box-shadow:0 18px 50px rgba(0,31,61,.08)}
     .logo{width:64px;height:64px;object-fit:contain;border-radius:14px}
-    h1{margin:22px 0 10px;color:var(--navy);font-size:25px}
-    p{margin:0;color:#66717e;line-height:1.65;font-size:15px}
+    h1{margin:22px 0 10px;color:var(--head);font-size:25px}
+    p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
     button{margin-top:24px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--navy);color:white;font-size:15px;font-weight:700;cursor:pointer}
-    a{display:inline-block;margin-top:18px;color:var(--navy);font-size:14px;font-weight:600;text-decoration:none}
+    a{display:inline-block;margin-top:18px;color:var(--head);font-size:14px;font-weight:600;text-decoration:none}
   </style>
 </head>
 <body>
   <main>
     <img class="logo" src="/icons/icon-192.png" alt="NOCFI">
     <h1>You're offline</h1>
-    <p>NOCFI couldn't reach the internet. Reconnect to continue. If you've already opened NOCFI on this device, try opening your app again to access pages saved on this device.</p>
+    <p>This page needs an internet connection. Your records are still available in the app.</p>
     <button type="button" onclick="location.reload()">Try again</button>
     <a href="/app">Open my NOCFI app</a>
   </main>
